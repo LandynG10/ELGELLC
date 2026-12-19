@@ -8,7 +8,7 @@ import logoSmall from "./assets/logo-small.png";
 // open, so until that is set the call flow takes button picks for day and
 // time and sends them to the Elge CRM instead of faking a confirmed booking.
 const DAYSCHEDULE_URL = "";
-const LEAD_ENDPOINT = "https://leads.elgestudio.net/api/lead";
+const LEAD_ENDPOINT = "https://crm.elgestudio.net/api/lead";
 const CONTACT_EMAIL = "landyngrant@elgestudio.net";
 const HERO_PHOTO =
   "https://images.pexels.com/photos/6205519/pexels-photo-6205519.jpeg?auto=compress&w=1600";
