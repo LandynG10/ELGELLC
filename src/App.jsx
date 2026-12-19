@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import logoSmall from "./assets/logo-small.png";
 
 // Booking and lead capture patterns adapted from the MIT repos Landyn forked
@@ -9,16 +9,19 @@ import logoSmall from "./assets/logo-small.png";
 // time and sends them to the Elge CRM instead of faking a confirmed booking.
 const DAYSCHEDULE_URL = "";
 const LEAD_ENDPOINT = "https://crm.elgestudio.net/api/lead";
+// Public Turnstile site key. Safe in client code. Secret stays in Vercel env.
+const TURNSTILE_SITE_KEY = "0x4AAAAAAG4JfTJ3p7ByuDJw";
 const CONTACT_EMAIL = "landyngrant@elgestudio.net";
 const HERO_PHOTO =
   "https://images.pexels.com/photos/6205519/pexels-photo-6205519.jpeg?auto=compress&w=1600";
 
-async function sendLead(formId, fields) {
+async function sendLead(formId, fields, turnstileToken = "") {
   const res = await fetch(LEAD_ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       formId,
+      turnstileToken,
       data: fields.map(([label, value]) => ({ label, value })),
     }),
   });
@@ -28,6 +31,50 @@ async function sendLead(formId, fields) {
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     throw new Error("Mailto fallback");
   }
+}
+
+let turnstileScriptPromise = null;
+function loadTurnstile() {
+  if (window.turnstile) return Promise.resolve(window.turnstile);
+  if (!turnstileScriptPromise) {
+    turnstileScriptPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.onload = () => resolve(window.turnstile);
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+  return turnstileScriptPromise;
+}
+
+function TurnstileWidget({ onToken }) {
+  const ref = useRef(null);
+  const rendered = useRef(false);
+  useEffect(() => {
+    let widgetId = null;
+    loadTurnstile()
+      .then((turnstile) => {
+        if (!ref.current || rendered.current) return;
+        rendered.current = true;
+        widgetId = turnstile.render(ref.current, {
+          sitekey: TURNSTILE_SITE_KEY,
+          theme: "dark",
+          callback: (token) => onToken(token),
+          "expired-callback": () => onToken(""),
+          "error-callback": () => onToken(""),
+        });
+      })
+      .catch(() => onToken(""));
+    return () => {
+      if (widgetId !== null && window.turnstile) window.turnstile.remove(widgetId);
+      rendered.current = false;
+    };
+    // onToken is a state setter wrapper, stable enough for one render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return <div ref={ref} className="flex justify-center" aria-label="Bot check" />;
 }
 
 const inputClass =
@@ -119,6 +166,7 @@ function CallCalendar({ day, time, onDay, onTime }) {
 function BookingFlow({ presetNeed = "" }) {
   const [step, setStep] = useState(presetNeed ? 1 : 0);
   const [state, setState] = useState("idle");
+  const [turnstileToken, setTurnstileToken] = useState("");
   const [pick, setPick] = useState({
     need: presetNeed,
     how: "",
@@ -151,7 +199,7 @@ function BookingFlow({ presetNeed = "" }) {
         ["Preferred call time Central", pick.time],
         ["Exact time typed", pick.exact],
         ["_gotcha", pick.gotcha],
-      ]);
+      ], turnstileToken);
       setState("sent");
     } catch {
       setState("error");
@@ -242,6 +290,7 @@ function BookingFlow({ presetNeed = "" }) {
             <label className={labelClass} htmlFor="flow-contact">Phone or Instagram, optional</label>
             <input id="flow-contact" className={inputClass} value={pick.contact} onChange={(e) => set("contact", e.target.value)} placeholder="Optional, if you prefer a text or DM" />
           </div>
+          <TurnstileWidget onToken={setTurnstileToken} />
           <button type="submit" disabled={state === "sending"} className="w-full rounded-full bg-[#1d6fff] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#3a80ff] disabled:opacity-60">
             {state === "sending" ? "Sending" : pick.how === "Schedule a call" ? "Request my call" : "Have Elge reach out"}
           </button>
@@ -256,6 +305,7 @@ function BookingFlow({ presetNeed = "" }) {
 function OffersSignup() {
   const [form, setForm] = useState({ business: "", email: "", gotcha: "" });
   const [state, setState] = useState("idle");
+  const [turnstileToken, setTurnstileToken] = useState("");
   const submit = async (e) => {
     e.preventDefault();
     setState("sending");
@@ -265,7 +315,7 @@ function OffersSignup() {
         ["Email", form.email],
         ["List", "Business offers and booking tips"],
         ["_gotcha", form.gotcha],
-      ]);
+      ], turnstileToken);
       setState("sent");
     } catch {
       setState("error");
@@ -281,6 +331,7 @@ function OffersSignup() {
         <input required aria-label="Business name" className={inputClass} placeholder="Business name" value={form.business} onChange={(e) => setForm({ ...form, business: e.target.value })} />
         <input required type="email" aria-label="Business email" className={inputClass} placeholder="Business email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
       </div>
+      <TurnstileWidget onToken={setTurnstileToken} />
       <button type="submit" disabled={state === "sending"} className="w-full rounded-full bg-[#1d6fff] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#3a80ff] disabled:opacity-60">
         {state === "sending" ? "Joining" : "Get business offers"}
       </button>
