@@ -22,7 +22,12 @@ async function sendLead(formId, fields) {
       data: fields.map(([label, value]) => ({ label, value })),
     }),
   });
-  if (!res.ok) throw new Error("Send failed");
+  if (!res.ok) {
+    const subject = encodeURIComponent(`Elge Studio website: ${formId}`);
+    const body = encodeURIComponent(fields.map(([label, value]) => `${label}: ${value}`).join("\n"));
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    throw new Error("Mailto fallback");
+  }
 }
 
 const inputClass =
@@ -123,6 +128,7 @@ function BookingFlow({ presetNeed = "" }) {
     name: "",
     business: "",
     contact: "",
+    email: "",
     gotcha: "",
   });
   const set = (key, value) => setPick((p) => ({ ...p, [key]: value }));
@@ -138,7 +144,8 @@ function BookingFlow({ presetNeed = "" }) {
       await sendLead(pick.how === "Schedule a call" ? "schedule-a-call" : "have-elge-reach-out", [
         ["Name", pick.name],
         ["Business", pick.business],
-        ["Phone or Instagram or email", pick.contact],
+        ["Email", pick.email],
+        ["Phone or Instagram", pick.contact],
         ["Interested in", pick.need],
         ["Preferred call day", pick.day],
         ["Preferred call time Central", pick.time],
@@ -228,13 +235,17 @@ function BookingFlow({ presetNeed = "" }) {
             <input id="flow-business" required className={inputClass} value={pick.business} onChange={(e) => set("business", e.target.value)} placeholder="Your business" />
           </div>
           <div>
-            <label className={labelClass} htmlFor="flow-contact">Phone, Instagram, or email</label>
-            <input id="flow-contact" required className={inputClass} value={pick.contact} onChange={(e) => set("contact", e.target.value)} placeholder="Best way to reach you" />
+            <label className={labelClass} htmlFor="flow-email">Email</label>
+            <input id="flow-email" required type="email" className={inputClass} value={pick.email} onChange={(e) => set("email", e.target.value)} placeholder="you@yourbusiness.com" />
+          </div>
+          <div>
+            <label className={labelClass} htmlFor="flow-contact">Phone or Instagram, optional</label>
+            <input id="flow-contact" className={inputClass} value={pick.contact} onChange={(e) => set("contact", e.target.value)} placeholder="Optional, if you prefer a text or DM" />
           </div>
           <button type="submit" disabled={state === "sending"} className="w-full rounded-full bg-[#1d6fff] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#3a80ff] disabled:opacity-60">
             {state === "sending" ? "Sending" : pick.how === "Schedule a call" ? "Request my call" : "Have Elge reach out"}
           </button>
-          {state === "error" && <p className="text-sm text-red-300">That did not send. Email us at {CONTACT_EMAIL} and we will pick it up there.</p>}
+          {state === "error" && <p className="text-sm text-red-300">Your email app should open with everything filled in. Tap send there and it comes straight to us.</p>}
           <p className="text-center text-xs text-white/45">Your info stays with Elge Studio. No spam.</p>
         </div>
       )}
@@ -251,7 +262,7 @@ function OffersSignup() {
     try {
       await sendLead("business-offers-list", [
         ["Business", form.business],
-        ["Business email", form.email],
+        ["Email", form.email],
         ["List", "Business offers and booking tips"],
         ["_gotcha", form.gotcha],
       ]);
@@ -273,7 +284,7 @@ function OffersSignup() {
       <button type="submit" disabled={state === "sending"} className="w-full rounded-full bg-[#1d6fff] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#3a80ff] disabled:opacity-60">
         {state === "sending" ? "Joining" : "Get business offers"}
       </button>
-      {state === "error" && <p className="text-sm text-red-300">That did not send. Email {CONTACT_EMAIL} with your business name and we will add you.</p>}
+      {state === "error" && <p className="text-sm text-red-300">Your email app should open with everything filled in. Tap send there and you are on the list.</p>}
       <p className="text-xs text-white/45">For business owners only. Offers and booking tips, no spam, unsubscribe anytime.</p>
     </form>
   );
