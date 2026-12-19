@@ -46,7 +46,7 @@ export default async function handler(req, res) {
   if (rateLimited(req)) {
     return res.status(429).json({ error: "Too many requests" });
   }
-  const { formId, data } = req.body || {};
+  const { formId, data, turnstileToken } = req.body || {};
   if (
     typeof formId !== "string" ||
     !/^[A-Za-z0-9_-]{1,64}$/.test(formId) ||
@@ -54,6 +54,23 @@ export default async function handler(req, res) {
     data.length > 30
   ) {
     return res.status(400).json({ error: "Bad request" });
+  }
+
+  // Turnstile: enforced only when secret set AND TURNSTILE_ENFORCE=1, so
+  // forms keep working until keys are proven live. Never log the secret.
+  if (process.env.TURNSTILE_SECRET_KEY && process.env.TURNSTILE_ENFORCE === "1") {
+    if (typeof turnstileToken !== "string" || !turnstileToken) {
+      return res.status(400).json({ error: "Bot check required" });
+    }
+    const check = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ secret: process.env.TURNSTILE_SECRET_KEY, response: turnstileToken, remoteip: clientIp(req) }),
+    }).catch(() => null);
+    const verdict = check ? await check.json().catch(() => null) : null;
+    if (!verdict || verdict.success !== true) {
+      return res.status(400).json({ error: "Bot check failed" });
+    }
   }
   const clean = [];
   for (const item of data) {
