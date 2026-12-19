@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://os.elgestudio.net",
+      "permanent": true
+    }
+  ]
+}
