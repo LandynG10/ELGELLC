@@ -50,11 +50,11 @@ function ChoiceButtons({ options, value, onPick, cols = "grid-cols-2" }) {
   );
 }
 
-function BookingFlow() {
-  const [step, setStep] = useState(0);
+function BookingFlow({ presetNeed = "" }) {
+  const [step, setStep] = useState(presetNeed ? 1 : 0);
   const [state, setState] = useState("idle");
   const [pick, setPick] = useState({
-    need: "",
+    need: presetNeed,
     how: "",
     day: "",
     time: "",
@@ -256,6 +256,8 @@ const SERVICES = [
 ];
 
 export default function App() {
+  const [selected, setSelected] = useState(SERVICES[1]);
+  const pickService = (service) => { setSelected(service); document.getElementById("services")?.scrollIntoView({ behavior: "smooth" }); };
   return (
     <div className="min-h-screen bg-[#07090c] font-sans text-white">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#07090c]/85 backdrop-blur">
@@ -282,27 +284,38 @@ export default function App() {
               <a href="#book" className="rounded-full bg-[#1d6fff] px-7 py-3.5 text-sm font-bold hover:bg-[#3a80ff]">Schedule a call</a>
               <a href="#services" className="rounded-full border border-white/35 px-7 py-3.5 text-sm font-bold hover:border-white">See services</a>
             </div>
-            <p className="mt-8 text-sm text-white/65">Founder led in Houston. See a free preview before you pay. Written agreement before work starts.</p>
+            <p className="mt-8 text-sm font-semibold text-white/80">What does your business need?</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {SERVICES.map((service) => (
+                <button key={service.name} type="button" onClick={() => pickService(service)} className="rounded-full border border-white/30 bg-black/35 px-5 py-2.5 text-sm font-bold backdrop-blur transition hover:border-[#4c8dff] hover:bg-[#1d6fff]">{service.name}</button>
+              ))}
+            </div>
+            <p className="mt-6 text-sm text-white/65">Founder led in Houston. See a free preview before you pay. Written agreement before work starts.</p>
           </div>
         </section>
 
         <section id="services" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 md:py-20">
           <p className="text-xs font-extrabold tracking-[0.24em] text-[#9fc2ff]">SERVICES AND PRICING</p>
           <h2 className="mt-4 max-w-2xl text-4xl font-extrabold tracking-tight md:text-5xl">Clear packages. Real prices.</h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {SERVICES.map((service) => (
-              <article key={service.name} className="rounded-3xl border border-white/10 bg-white/[0.04] p-7 md:p-8">
-                <h3 className="text-2xl font-bold">{service.name}</h3>
-                <p className="mt-2 text-xl font-extrabold text-[#9fc2ff]">{service.price}</p>
-                <p className="mt-3 leading-relaxed text-white/70">{service.pitch}</p>
-                <ul className="mt-5 space-y-2 text-sm leading-relaxed text-white/80">
-                  {service.includes.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-                <a href={service.href || "#book"} className="mt-7 inline-block rounded-full bg-white px-6 py-3 text-sm font-bold text-black hover:bg-[#dbe7ff]">
-                  {service.href ? "See booking pricing" : "Start here"}
-                </a>
-              </article>
-            ))}
+          <div className="mt-10 grid gap-5 lg:grid-cols-[1fr_1.4fr]">
+            <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
+              {SERVICES.map((service) => (
+                <button key={service.name} type="button" aria-pressed={selected.name === service.name} onClick={() => setSelected(service)} className={`rounded-3xl border p-5 text-left transition ${selected.name === service.name ? "border-[#4c8dff] bg-[#1d6fff]" : "border-white/10 bg-white/[0.04] hover:border-white/35"}`}>
+                  <span className="block text-base font-bold md:text-xl">{service.name}</span>
+                  <span className={`mt-1 block text-sm font-semibold ${selected.name === service.name ? "text-white/85" : "text-[#9fc2ff]"}`}>{service.price}</span>
+                </button>
+              ))}
+            </div>
+            <article className="rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.08] to-white/[0.02] p-7 md:p-10">
+              <p className="text-xs font-extrabold tracking-[0.2em] text-[#9fc2ff]">TAP A SERVICE, SEE THE DEAL</p>
+              <h3 className="mt-4 text-3xl font-extrabold tracking-tight md:text-4xl">{selected.name}</h3>
+              <p className="mt-2 text-2xl font-extrabold text-[#9fc2ff]">{selected.price}</p>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/75">{selected.pitch}</p>
+              <ul className="mt-6 grid gap-3 text-sm leading-relaxed text-white/85 sm:grid-cols-2">
+                {selected.includes.map((item) => <li key={item} className="rounded-2xl border border-white/10 bg-black/25 px-4 py-3">{item}</li>)}
+              </ul>
+              <a href={selected.href || "#book"} className="mt-8 inline-block rounded-full bg-white px-7 py-3.5 text-sm font-bold text-black hover:bg-[#dbe7ff]">{selected.href ? "See booking pricing" : `Start with ${selected.name}`}</a>
+            </article>
           </div>
           <p className="mt-6 text-sm text-white/55">Optional care plan for any site: $79 a month for hosting, security updates, small edits each month, and a real person to text when something needs changing.</p>
         </section>
@@ -387,7 +400,7 @@ export default function App() {
             {DAYSCHEDULE_URL ? (
               <a href={DAYSCHEDULE_URL} target="_blank" rel="noreferrer" className="inline-block rounded-full bg-[#1d6fff] px-7 py-3.5 text-sm font-bold hover:bg-[#3a80ff]">Pick a time</a>
             ) : (
-              <BookingFlow />
+              <BookingFlow key={selected.name} presetNeed={selected.name} />
             )}
           </div>
         </section>
@@ -428,8 +441,14 @@ export default function App() {
           <a href="https://instagram.com/elgestudios" target="_blank" rel="noreferrer" className="hover:text-white">@elgestudios</a>
           <a href="#book" className="rounded-full bg-white px-5 py-2.5 font-bold text-black hover:bg-[#dbe7ff]">Schedule a call</a>
         </div>
-        <p className="mx-auto max-w-6xl px-5 pb-8 text-xs text-white/35">Hero photo by Tim Douglas on Pexels.</p>
+        <p className="mx-auto max-w-6xl px-5 pb-24 text-xs text-white/35 md:pb-8">Hero photo by Tim Douglas on Pexels.</p>
       </footer>
+      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[#07090c]/92 p-3 backdrop-blur md:hidden">
+        <div className="grid grid-cols-2 gap-2">
+          <a href="#book" className="rounded-full bg-[#1d6fff] px-5 py-3.5 text-center text-sm font-bold">Schedule a call</a>
+          <a href="https://instagram.com/elgestudios" target="_blank" rel="noreferrer" className="rounded-full border border-white/25 px-5 py-3.5 text-center text-sm font-bold">DM BUILD</a>
+        </div>
+      </div>
     </div>
   );
 }
