@@ -1,4 +1,5 @@
 import { useState } from "react";
+import logoSmall from "./assets/logo-small.png";
 
 // Booking and lead capture patterns adapted from the MIT repos Landyn forked
 // and reviewed: DaySchedule widget for booking, openfunnels for lead capture
@@ -46,6 +47,66 @@ function ChoiceButtons({ options, value, onPick, cols = "grid-cols-2" }) {
           {option}
         </button>
       ))}
+    </div>
+  );
+}
+
+
+function CallCalendar({ day, time, onDay, onTime }) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const [monthOffset, setMonthOffset] = useState(0);
+  const view = new Date(today.getFullYear(), today.getMonth() + monthOffset, 1);
+  const firstWeekday = view.getDay();
+  const daysInMonth = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+  const cells = [...Array(firstWeekday).fill(null), ...Array.from({ length: daysInMonth }, (_, i) => i + 1)];
+  const monthName = view.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  const slots = ["9:00 AM", "10:00 AM", "11:00 AM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"];
+  const pickDate = (dateNumber) => {
+    const date = new Date(view.getFullYear(), view.getMonth(), dateNumber);
+    onDay(date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }));
+  };
+  return (
+    <div className="grid gap-6 md:grid-cols-[1.3fr_1fr]">
+      <div>
+        <div className="mb-4 flex items-center justify-between">
+          <h4 className="text-lg font-bold">{monthName}</h4>
+          <div className="flex gap-2">
+            <button type="button" disabled={monthOffset === 0} onClick={() => setMonthOffset(monthOffset - 1)} className="rounded-full border border-white/15 px-4 py-1.5 text-sm font-bold disabled:opacity-35">Prev</button>
+            <button type="button" disabled={monthOffset === 1} onClick={() => setMonthOffset(monthOffset + 1)} className="rounded-full border border-white/15 px-4 py-1.5 text-sm font-bold disabled:opacity-35">Next</button>
+          </div>
+        </div>
+        <div className="mb-2 grid grid-cols-7 text-center text-[11px] font-bold uppercase tracking-wider text-white/45">
+          {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => <span key={d} className="py-1">{d}</span>)}
+        </div>
+        <div className="grid grid-cols-7 gap-1.5">
+          {cells.map((dateNumber, i) => {
+            if (!dateNumber) return <span key={`blank-${i}`} />;
+            const date = new Date(view.getFullYear(), view.getMonth(), dateNumber);
+            const label = date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+            const disabled = date < today || date.getDay() === 0;
+            return (
+              <button key={dateNumber} type="button" disabled={disabled} aria-pressed={day === label} onClick={() => pickDate(dateNumber)}
+                className={`rounded-xl py-2.5 text-sm font-bold transition ${day === label ? "bg-[#1d6fff] text-white" : "bg-white/5 text-white/80 hover:bg-white/15"} disabled:cursor-not-allowed disabled:opacity-25`}>
+                {dateNumber}
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-3 text-xs text-white/45">Closed Sundays. Times are Central.</p>
+      </div>
+      <div>
+        <h4 className="mb-4 text-lg font-bold">{day ? day : "Pick a day first"}</h4>
+        <div className="grid grid-cols-2 gap-2">
+          {slots.map((slot) => (
+            <button key={slot} type="button" disabled={!day} aria-pressed={time === slot} onClick={() => onTime(slot)}
+              className={`rounded-full border px-4 py-3 text-sm font-bold transition ${time === slot ? "border-[#4c8dff] bg-[#1d6fff] text-white" : "border-white/15 text-white/80 hover:border-white/45"} disabled:opacity-35`}>
+              {slot}
+            </button>
+          ))}
+        </div>
+        {day && time && <p className="mt-4 rounded-2xl border border-[#4c8dff]/40 bg-[#1d6fff]/15 px-4 py-3 text-sm font-semibold">{day} at {time} Central</p>}
+      </div>
     </div>
   );
 }
@@ -141,22 +202,13 @@ function BookingFlow({ presetNeed = "" }) {
       )}
 
       {step === 2 && pick.how === "Schedule a call" && (
-        <div className="space-y-7">
-          <div>
-            <h3 className="mb-4 text-2xl font-bold">Pick a day</h3>
-            <ChoiceButtons options={["Today", "Tomorrow", "This week", "Next week"]} value={pick.day} onPick={(v) => set("day", v)} />
-          </div>
-          <div>
-            <h3 className="mb-4 text-2xl font-bold">Pick a time, Central</h3>
-            <ChoiceButtons options={["Morning", "Afternoon", "Evening"]} value={pick.time} onPick={(v) => set("time", v)} cols="grid-cols-3" />
-          </div>
-          <div>
-            <label className={labelClass} htmlFor="exact-time">Or type an exact time</label>
-            <input id="exact-time" className={inputClass} value={pick.exact} onChange={(e) => set("exact", e.target.value)} placeholder="Example: Tuesday at 3:30 PM" />
-          </div>
+        <div className="space-y-6">
+          <h3 className="text-2xl font-bold">Pick your day and time</h3>
+          <CallCalendar day={pick.day} time={pick.time} onDay={(v) => set("day", v)} onTime={(v) => set("time", v)} />
           <button type="button" disabled={!pick.day || !pick.time} onClick={() => setStep(3)} className="w-full rounded-full bg-white px-6 py-3.5 text-sm font-bold text-black transition hover:bg-[#dbe7ff] disabled:opacity-40">
             Continue
           </button>
+          <p className="text-center text-xs text-white/45">We confirm your call by email and send a reminder before it.</p>
         </div>
       )}
 
@@ -165,7 +217,7 @@ function BookingFlow({ presetNeed = "" }) {
           <h3 className="text-2xl font-bold">Last step. Where do we send it?</h3>
           <p className="text-sm text-white/60">
             {pick.need} · {pick.how}
-            {pick.day ? ` · ${pick.day} ${pick.time.toLowerCase()}` : ""}
+            {pick.day ? ` · ${pick.day} at ${pick.time} Central` : ""}
           </p>
           <div>
             <label className={labelClass} htmlFor="flow-name">Your name</label>
@@ -231,12 +283,12 @@ const SERVICES = [
   {
     name: "Launch Site",
     price: "from $750",
-    pitch: "A fast website that gets your phone ringing from Google.",
-    includes: ["Up to 5 pages, written for you", "Click to call, map, hours and reviews", "Your domain, hosting and SSL set up", "Google Business Profile tune up"],
+    pitch: "A full site for your whole shop. Sell products online without being locked into Shopify, or get found on Google and turn searches into calls.",
+    includes: ["Up to 5 pages, written for you", "Product pages and online selling if you want it", "Click to call, map, hours and reviews", "Your domain, hosting and SSL set up", "Google Business Profile tune up"],
   },
   {
     name: "Booking Site",
-    price: "only $99 setup",
+    price: "from only $99 setup",
     pitch: "Customers book online, so you stop losing jobs to phone tag and DMs.",
     includes: ["Template only $20 a month, only $339 first year", "Custom only $500 one time, only $860 first year with hosting", "Deposits and reminders on Custom", "Full booking pricing below"],
     href: "#booking-pricing",
@@ -262,7 +314,7 @@ export default function App() {
     <div className="min-h-screen bg-[#07090c] font-sans text-white">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#07090c]/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
-          <a href="#top" className="text-sm font-extrabold tracking-[0.22em]">ELGE STUDIO</a>
+          <a href="#top" className="flex items-center gap-2.5"><img src={logoSmall} alt="Elge Studio logo" className="h-9 w-9 rounded-full object-cover" /><span className="text-sm font-extrabold tracking-[0.22em]">ELGE STUDIO</span></a>
           <nav className="flex items-center gap-2 text-sm font-semibold">
             <a href="#services" className="hidden rounded-full px-4 py-2 text-white/75 hover:text-white sm:block">Services</a>
             <a href="#booking-pricing" className="hidden rounded-full px-4 py-2 text-white/75 hover:text-white md:block">Booking pricing</a>
@@ -359,13 +411,13 @@ export default function App() {
               <p className="text-xs font-extrabold tracking-[0.18em] text-white/55">ADD ON</p>
               <h3 className="mt-3 text-xl font-bold">Booking Button Setup</h3>
               <p className="mt-2 text-3xl font-extrabold">only $250 <span className="text-base font-semibold text-white/60">one time</span></p>
-              <p className="mt-3 text-sm leading-relaxed text-white/65">A book button on your current site, set up on a free DaySchedule account. Deposit by separate Stripe link after you approve the booking.</p>
+              <p className="mt-3 text-sm leading-relaxed text-white/65">A book button added to your current site, set up for you start to finish. Deposit by separate payment link after you approve the booking.</p>
             </article>
             <article className="rounded-3xl border border-white/10 p-7">
               <p className="text-xs font-extrabold tracking-[0.18em] text-white/55">ADD ON</p>
               <h3 className="mt-3 text-xl font-bold">Booking plus Deposit System</h3>
               <p className="mt-2 text-3xl font-extrabold">only $500 <span className="text-base font-semibold text-white/60">one time</span></p>
-              <p className="mt-3 text-sm leading-relaxed text-white/65">Deposits inside the booking flow with reminders. You pay DaySchedule $8 a month plus Stripe fees in your own account, so your money and data stay yours.</p>
+              <p className="mt-3 text-sm leading-relaxed text-white/65">Deposits inside the booking flow with reminders, set up for you start to finish. A small monthly booking tool fee plus payment fees run in your own account, so your money and data stay yours.</p>
             </article>
           </div>
         </section>
@@ -384,6 +436,22 @@ export default function App() {
                   <p className="mt-2 text-sm leading-relaxed text-white/65">{copy}</p>
                 </div>
               ))}
+            </div>
+            <div className="mt-12 grid gap-5 md:grid-cols-2">
+              <article className="overflow-hidden rounded-3xl border border-white/10 bg-black/30">
+                <img src="/images/pitchtrace/cover.jpg" alt="PitchTrace product" className="h-44 w-full object-cover" />
+                <div className="p-6">
+                  <p className="text-xs font-extrabold tracking-[0.2em] text-[#9fc2ff]">BUILT BY ELGE</p>
+                  <h3 className="mt-2 text-xl font-bold">PitchTrace</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/65">Our own product launch. Pitch tracking and analysis for pitchers who do not have pro hardware. Different lane, same point: we build real products, not just pages.</p>
+                </div>
+              </article>
+              <article className="rounded-3xl border border-white/10 bg-black/30 p-6">
+                <p className="text-xs font-extrabold tracking-[0.2em] text-[#9fc2ff]">RECENT CLIENT LAUNCH</p>
+                <h3 className="mt-2 text-xl font-bold">Graceful Floret</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/65">Houston bouquet and treats business with menu, bouquet builder, and order requests in one place.</p>
+                <a className="mt-4 inline-block rounded-full bg-white px-6 py-3 text-sm font-bold text-black hover:bg-[#dbe7ff]" href="https://gracefulfloret.com" target="_blank" rel="noreferrer">See it live</a>
+              </article>
             </div>
             <p className="mt-10 text-sm text-white/60">
               Recent client launch: <a className="font-semibold text-white underline underline-offset-4" href="https://gracefulfloret.com" target="_blank" rel="noreferrer">Graceful Floret</a>
@@ -435,7 +503,7 @@ export default function App() {
 
       <footer className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-10 text-sm text-white/60">
-          <p className="font-extrabold tracking-[0.22em] text-white">ELGE STUDIO</p>
+          <p className="flex items-center gap-2.5 font-extrabold tracking-[0.22em] text-white"><img src={logoSmall} alt="Elge Studio logo" className="h-9 w-9 rounded-full object-cover" />ELGE STUDIO</p>
           <p>Houston, Texas</p>
           <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-white">{CONTACT_EMAIL}</a>
           <a href="https://instagram.com/elgestudios" target="_blank" rel="noreferrer" className="hover:text-white">@elgestudios</a>
