@@ -41,6 +41,9 @@ export default async function handler(req, res) {
       text: `New lead from elgestudio.net\n\n${lines}\n\nWork this lead in FounderOS.`,
     }),
   });
-  if (!send.ok) return res.status(502).json({ error: "Email send failed" });
+  if (!send.ok) {
+    const detail = await send.text().catch(() => "");
+    return res.status(502).json({ error: "Email send failed", detail: detail.slice(0, 300) });
+  }
   return res.status(200).json({ ok: true });
 }
