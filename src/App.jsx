@@ -286,38 +286,53 @@ function OffersSignup() {
 
 
 function FreeSiteApply() {
-  const [form, setForm] = useState({ name: "", business: "", email: "", social: "", gotcha: "" });
+  const [step, setStep] = useState(0);
+  const [form, setForm] = useState({ need: "", name: "", email: "", phone: "", hosting: "", gotcha: "" });
   const [state, setState] = useState("idle");
   const [turnstileToken, setTurnstileToken] = useState("");
-  const submit = async (e) => {
-    e.preventDefault();
+  const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
+  const submit = async () => {
     setState("sending");
     try {
       await sendLead("business-offers-list", [
         ["Name", form.name],
-        ["Business", form.business],
+        ["Business", form.need],
         ["Email", form.email],
-        ["Instagram or website", form.social],
+        ["Phone", form.phone],
+        ["Has hosting", form.hosting],
         ["List", "Free booking site application"],
         ["_gotcha", form.gotcha],
       ], turnstileToken);
       setState("sent");
     } catch { setState("error"); }
   };
-  if (state === "sent") return <p className="mt-7 text-lg font-semibold">Application in. We review every one and reach out if you are picked.</p>;
+  if (state === "sent") return <p className="mt-7 text-lg font-semibold">Application in. We review every one and reach out within two business days if you are picked.</p>;
+  const screens = [
+    { q: "What kind of site do you need?", body: <textarea required rows={3} className={inputClass} placeholder="A booking site for my barbershop, clients book and pay deposits" value={form.need} onChange={(e) => set("need", e.target.value)} />, ok: form.need.trim().length > 3 },
+    { q: "What is your first name?", body: <input required className={inputClass} placeholder="Your name" value={form.name} onChange={(e) => set("name", e.target.value)} />, ok: !!form.name.trim() },
+    { q: "What is your email?", body: <input required type="email" className={inputClass} placeholder="you@yourbusiness.com" value={form.email} onChange={(e) => set("email", e.target.value)} />, ok: form.email.includes("@") },
+    { q: "Phone number, optional", note: "Adding your phone greatly improves your chances of getting picked. We text, never spam.", body: <input className={inputClass} placeholder="Best number to text" value={form.phone} onChange={(e) => set("phone", e.target.value)} />, ok: true },
+    { q: "Do you already have hosting?", body: <ChoiceButtons options={["Yes, I have hosting", "No, I do not"]} value={form.hosting} onPick={(v) => set("hosting", v)} />, ok: !!form.hosting },
+  ];
+  const screen = screens[step];
   return (
-    <form onSubmit={submit} className="mt-7 space-y-3">
-      <input type="text" name="company_website" tabIndex={-1} autoComplete="off" className="hidden" value={form.gotcha} onChange={(e) => setForm({ ...form, gotcha: e.target.value })} aria-hidden="true" />
-      <div className="grid gap-3 sm:grid-cols-2">
-        <input required aria-label="Your name" className={inputClass} placeholder="Your name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-        <input required aria-label="Business name" className={inputClass} placeholder="Business name" value={form.business} onChange={(e) => setForm({ ...form, business: e.target.value })} />
-        <input required type="email" aria-label="Email" className={inputClass} placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
-        <input aria-label="Instagram or website" className={inputClass} placeholder="Instagram or website" value={form.social} onChange={(e) => setForm({ ...form, social: e.target.value })} />
+    <div className="mt-7">
+      <input type="text" name="company_website" tabIndex={-1} autoComplete="off" className="hidden" value={form.gotcha} onChange={(e) => set("gotcha", e.target.value)} aria-hidden="true" />
+      <div className="mb-6 h-1 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-[#4c8dff] transition-all" style={{ width: `${((step + 1) / screens.length) * 100}%` }} /></div>
+      <h3 className="text-2xl font-bold">{step + 1}. {screen.q}</h3>
+      {screen.note && <p className="mt-2 text-sm text-white/60">{screen.note}</p>}
+      <div className="mt-5">{screen.body}</div>
+      {step === screens.length - 1 && <div className="mt-4"><TurnstileWidget onToken={setTurnstileToken} /></div>}
+      <div className="mt-6 flex gap-3">
+        {step > 0 && <button type="button" onClick={() => setStep(step - 1)} className="rounded-full border border-white/20 px-6 py-3.5 text-sm font-bold">Back</button>}
+        {step < screens.length - 1 ? (
+          <button type="button" disabled={!screen.ok} onClick={() => setStep(step + 1)} className="flex-1 rounded-full bg-[#1d6fff] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#4c8dff] disabled:opacity-40">OK</button>
+        ) : (
+          <button type="button" disabled={!screen.ok || state === "sending"} onClick={submit} className="flex-1 rounded-full bg-[#1d6fff] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#4c8dff] disabled:opacity-40">{state === "sending" ? "Applying" : "Apply for my free booking site"}</button>
+        )}
       </div>
-      <TurnstileWidget onToken={setTurnstileToken} />
-      <button type="submit" disabled={state === "sending"} className="w-full rounded-full bg-[#1d6fff] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#4c8dff] disabled:opacity-60">{state === "sending" ? "Applying" : "Apply for my free booking site"}</button>
-      {state === "error" && <p className="text-sm text-red-300">That did not send. Email us and we will get you in.</p>}
-    </form>
+      {state === "error" && <p className="mt-3 text-sm text-red-300">That did not send. Email us and we will get you in.</p>}
+    </div>
   );
 }
 
