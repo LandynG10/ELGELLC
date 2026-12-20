@@ -376,222 +376,90 @@ const SERVICES = [
 ];
 
 export default function App() {
-  const [selected, setSelected] = useState(SERVICES[1]);
-  const [preset, setPreset] = useState(null);
-  const pickService = (service) => { setSelected(service); setPreset(null); document.getElementById("services")?.scrollIntoView({ behavior: "smooth" }); };
-  const chooseService = (service) => { setSelected(service); setPreset(null); };
   return (
     <div className="min-h-screen bg-[#07090c] font-sans text-white">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#07090c]/85 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
-          <a href="#top" className="flex items-center gap-2.5"><img src={logoSmall} alt="Elge Studio logo" className="h-9 w-9 rounded-full object-cover" /><span className="text-sm font-extrabold tracking-[0.22em]">ELGE STUDIO</span></a>
-          <nav className="flex items-center gap-2 text-sm font-semibold">
-            <a href="#services" className="hidden rounded-full px-4 py-2 text-white/75 hover:text-white sm:block">Services</a>
-            <a href="#booking-pricing" className="hidden rounded-full px-4 py-2 text-white/75 hover:text-white md:block">Booking pricing</a>
-            <a href="https://instagram.com/elgestudios" target="_blank" rel="noreferrer" className="rounded-full border border-white/20 px-4 py-2 hover:border-white/50">DM BUILD</a>
-            <a href="#book" className="rounded-full bg-white px-4 py-2 text-black hover:bg-[#dbe7ff]">Schedule a call</a>
-          </nav>
+      <header className="border-b border-white/10">
+        <div className="mx-auto flex max-w-5xl items-center px-5 py-4">
+          <a href="#top" className="flex items-center gap-2.5">
+            <img src={logoSmall} alt="Elge Studio logo" className="h-9 w-9 rounded-full object-cover" />
+            <span className="text-sm font-extrabold tracking-[0.22em]">ELGE STUDIO</span>
+          </a>
         </div>
       </header>
 
       <main id="top">
         <section className="relative overflow-hidden">
-          <img src={HERO_PHOTO} alt="Small business team working at a counter with a phone and tablet" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={HERO_PHOTO} alt="Small business team working at a counter" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-[#07090c]" />
-          <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-36 md:pb-28 md:pt-44">
-            <p className="text-xs font-extrabold tracking-[0.24em] text-[#9fc2ff]">WEBSITES · BOOKING · AI · CUSTOM SOFTWARE</p>
-            <h1 className="mt-5 max-w-3xl text-5xl font-extrabold leading-[0.98] tracking-tight md:text-7xl">More clients. Less busywork.</h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">Websites that turn searches into calls, booking systems that fill your calendar, and AI that answers when you cannot. Built for service businesses of every kind.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#book" className="rounded-full bg-[#1d6fff] px-7 py-3.5 text-sm font-bold hover:bg-[#3a80ff]">Schedule a call</a>
-              <a href="#services" className="rounded-full border border-white/35 px-7 py-3.5 text-sm font-bold hover:border-white">See services</a>
-            </div>
-            <p className="mt-8 text-sm font-semibold text-white/80">What does your business need?</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {SERVICES.map((service) => (
-                <button key={service.name} type="button" onClick={() => pickService(service)} className="rounded-full border border-white/30 bg-black/35 px-5 py-2.5 text-sm font-bold backdrop-blur transition hover:border-[#4c8dff] hover:bg-[#1d6fff]">{service.name}</button>
-              ))}
-            </div>
-            <p className="mt-6 text-sm text-white/65">Founder led in Houston. See a free preview before you pay. Written agreement before work starts.</p>
+          <div className="relative mx-auto max-w-5xl px-5 pb-20 pt-16 md:pb-28 md:pt-24">
+            <h1 className="max-w-3xl text-5xl font-extrabold leading-[1.02] tracking-tight md:text-7xl">More clients. Less busywork.</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">Websites, booking, and AI for service businesses. Founder led in Houston.</p>
+            <a href="#book" className="mt-8 inline-block rounded-full bg-[#1d6fff] px-8 py-4 text-sm font-bold text-white hover:bg-[#4c8dff]">Schedule a call</a>
           </div>
         </section>
 
-        <section id="services" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 md:py-20">
-          <p className="text-xs font-extrabold tracking-[0.24em] text-[#9fc2ff]">SERVICES AND PRICING</p>
-          <h2 className="mt-4 max-w-2xl text-4xl font-extrabold tracking-tight md:text-5xl">Clear packages. Real prices.</h2>
-          <div className="mt-10 grid gap-5 lg:grid-cols-[1fr_1.4fr]">
-            <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
-              {SERVICES.map((service) => (
-                <button key={service.name} type="button" aria-pressed={selected.name === service.name} onClick={() => chooseService(service)} className={`rounded-3xl border p-5 text-left transition ${selected.name === service.name ? "border-[#4c8dff] bg-[#1d6fff]" : "border-white/10 bg-white/[0.04] hover:border-white/35"}`}>
-                  <span className="block text-base font-bold md:text-xl">{service.name}</span>
-                  <span className={`mt-1 block text-sm font-semibold ${selected.name === service.name ? "text-white/85" : "text-[#9fc2ff]"}`}>{service.price}</span>
-                </button>
-              ))}
-            </div>
-            <article className="rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.08] to-white/[0.02] p-7 md:p-10">
-              <p className="text-xs font-extrabold tracking-[0.2em] text-[#9fc2ff]">TAP A SERVICE, SEE THE DEAL</p>
-              <h3 className="mt-4 text-3xl font-extrabold tracking-tight md:text-4xl">{selected.name}</h3>
-              <p className="mt-2 text-2xl font-extrabold text-[#9fc2ff]">{selected.price}</p>
-              <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/75">{selected.pitch}</p>
-              <ul className="mt-6 grid gap-3 text-sm leading-relaxed text-white/85 sm:grid-cols-2">
-                {selected.includes.map((item) => <li key={item} className="rounded-2xl border border-white/10 bg-black/25 px-4 py-3">{item}</li>)}
-              </ul>
-              <a href={selected.href || "#book"} className="mt-8 inline-block rounded-full bg-white px-7 py-3.5 text-sm font-bold text-black hover:bg-[#dbe7ff]">{selected.href ? "See booking pricing" : `Start with ${selected.name}`}</a>
-            </article>
-          </div>
-          <p className="mt-6 text-sm text-white/55">Payment plans available on Custom booking, Launch and Shopify builds — real terms on each card, fixed in writing before anything starts.</p>
-        </section>
-
-        <section id="booking-pricing" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-16 md:pb-20">
-          <p className="text-xs font-extrabold tracking-[0.24em] text-[#9fc2ff]">BOOKING SITES FOR SERVICE BUSINESSES</p>
-          <h2 className="mt-4 max-w-2xl text-4xl font-extrabold tracking-tight md:text-5xl">Stop taking bookings in the DMs.</h2>
-          <p className="mt-4 max-w-xl text-white/70">One clean booking site where customers see your services, pick a time, and book without the back and forth.</p>
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            <article className="rounded-3xl bg-gradient-to-br from-[#1d6fff] to-[#0b2f73] p-7 md:p-9">
-              <p className="text-xs font-extrabold tracking-[0.18em] text-white/80">TEMPLATE BOOKING SITE</p>
-              <p className="mt-5 text-5xl font-extrabold tracking-tight">only $99</p>
-              <p className="mt-1 text-white/85">setup, then only $20 a month</p>
-              <p className="mt-5 text-lg font-bold">only $339 your first year</p>
-              <p className="text-white/80">then only $240 a year</p>
-              <p className="mt-4 text-sm font-semibold text-white/85">No term — cancel anytime. The site goes offline if you leave.</p>
-              <ul className="mt-6 space-y-2.5 text-sm leading-relaxed text-white/90">
-                <li>Same proven layout, your photos, prices and policy</li>
-                <li>Hosting and small changes included</li>
-                <li>Fastest way to start taking bookings</li>
-              </ul>
-              <a href="#book" onClick={() => setPreset("Template booking site")} className="mt-8 inline-block rounded-full bg-white px-7 py-3.5 text-sm font-bold text-black hover:bg-[#dbe7ff]">Start with Template</a>
-            </article>
-            <article className="rounded-3xl bg-gradient-to-br from-[#f4f6f8] to-[#9aa6b2] p-7 text-[#0a0f16] md:p-9">
-              <p className="text-xs font-extrabold tracking-[0.18em] text-black/60">CUSTOM BOOKING SITE</p>
-              <p className="mt-5 text-5xl font-extrabold tracking-tight">only $500</p>
-              <p className="mt-1 text-black/75">one time, optional only $30 a month</p>
-              <p className="mt-5 text-lg font-bold">only $860 your first year with hosting</p>
-              <p className="text-black/70">then only $360 a year</p>
-              <p className="mt-4 rounded-2xl bg-black/10 px-4 py-3 text-sm font-bold">Or spread it: $99 setup + $69 a month for 12 months — $927 total, hosting included. The site is yours after the term.</p>
-              <ul className="mt-6 space-y-2.5 text-sm leading-relaxed text-black/85">
-                <li>Built for your business, dashboard included</li>
-                <li>Deposits and reminders included</li>
-                <li>Hosting and up to two small changes a month on the optional plan</li>
-                <li>You own the site</li>
-              </ul>
-              <a href="#book" onClick={() => setPreset("Custom booking site")} className="mt-8 inline-block rounded-full bg-black px-7 py-3.5 text-sm font-bold text-white hover:bg-[#1d6fff]">Build custom</a>
-            </article>
-          </div>
-          <p className="mt-6 text-center text-sm text-white/60">One extra booking a month can cover the monthly cost. Payment plans can be discussed too — break the setup into payments that work for you.</p>
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            <article className="rounded-3xl border border-white/10 p-7">
-              <p className="text-xs font-extrabold tracking-[0.18em] text-white/55">ADD ON</p>
-              <h3 className="mt-3 text-xl font-bold">Booking Button Setup</h3>
-              <p className="mt-2 text-3xl font-extrabold">only $250 <span className="text-base font-semibold text-white/60">one time</span></p>
-              <p className="mt-3 text-sm leading-relaxed text-white/65">A book button added to your current site, set up for you start to finish. Deposit by separate payment link after you approve the booking.</p>
-            </article>
-            <article className="rounded-3xl border border-white/10 p-7">
-              <p className="text-xs font-extrabold tracking-[0.18em] text-white/55">ADD ON</p>
-              <h3 className="mt-3 text-xl font-bold">Booking plus Deposit System</h3>
-              <p className="mt-2 text-3xl font-extrabold">only $500 <span className="text-base font-semibold text-white/60">one time</span></p>
-              <p className="mt-3 text-sm leading-relaxed text-white/65">Deposits inside the booking flow with reminders, set up for you start to finish. A small monthly booking tool fee plus payment fees run in your own account, so your money and data stay yours.</p>
-            </article>
-          </div>
-        </section>
-
-        <section className="border-y border-white/10 bg-white/[0.03]">
-          <div className="mx-auto max-w-6xl px-5 py-14">
-            <h2 className="max-w-2xl text-3xl font-extrabold tracking-tight md:text-4xl">You see your new site before you spend a dollar.</h2>
-            <div className="mt-9 grid gap-8 md:grid-cols-3">
-              {[
-                ["See it before you pay", "We build a free preview of your new site first. You only put down a deposit once you have seen it and like it."],
-                ["Do not love it? You owe nothing.", "If the preview is not right for you, walk away. No invoice, no hard feelings."],
-                ["You own everything", "Your domain, your content, your accounts. If you ever leave, it all goes with you."],
-              ].map(([title, copy]) => (
-                <div key={title}>
-                  <h3 className="text-lg font-bold">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/65">{copy}</p>
+        <section className="mx-auto max-w-5xl px-5 py-14">
+          <h2 className="text-3xl font-extrabold tracking-tight">What we build</h2>
+          <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
+            {SERVICES.map((service) => (
+              <div key={service.name} className="grid gap-2 py-6 md:grid-cols-[1fr_auto] md:gap-8">
+                <div>
+                  <h3 className="text-xl font-bold">{service.name}</h3>
+                  <p className="mt-1 max-w-2xl leading-relaxed text-white/65">{service.pitch}</p>
                 </div>
-              ))}
-            </div>
-            <div className="mt-12 grid gap-5 md:grid-cols-2">
-              <article className="overflow-hidden rounded-3xl border border-white/10 bg-black/30">
-                <img src="/images/pitchtrace/cover.jpg" alt="PitchTrace product" className="h-44 w-full object-cover" />
-                <div className="p-6">
-                  <p className="text-xs font-extrabold tracking-[0.2em] text-[#9fc2ff]">BUILT BY ELGE</p>
-                  <h3 className="mt-2 text-xl font-bold"><a className="hover:text-[#9fc2ff] hover:underline underline-offset-4" href="https://pitchtrace.com" target="_blank" rel="noreferrer">PitchTrace</a></h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/65">Our own product launch. Pitch tracking and analysis for pitchers who do not have pro hardware. Different lane, same point: we build real products, not just pages.</p>
-                </div>
-              </article>
-              <article className="overflow-hidden rounded-3xl border border-white/10 bg-black/30">
-                <img src="/images/graceful-floret/cover.jpg" alt="Graceful Floret website" className="h-44 w-full object-cover" />
-                <div className="p-6">
-                  <p className="text-xs font-extrabold tracking-[0.2em] text-[#9fc2ff]">RECENT CLIENT LAUNCH</p>
-                  <h3 className="mt-2 text-xl font-bold"><a className="hover:text-[#9fc2ff] hover:underline underline-offset-4" href="https://gracefulfloret.com" target="_blank" rel="noreferrer">Graceful Floret</a></h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/65">Houston bouquet and treats business with menu, bouquet builder, and order requests in one place.</p>
-                </div>
-              </article>
-            </div>
-            <p className="mt-10 text-sm text-white/60">
-              Recent client launch: <a className="font-semibold text-white underline underline-offset-4" href="https://gracefulfloret.com" target="_blank" rel="noreferrer">Graceful Floret</a>
-              <span className="mx-3 text-white/25">|</span> Reply within one business day
-              <span className="mx-3 text-white/25">|</span> Founder led in Houston
-            </p>
-          </div>
-        </section>
-
-        <section id="book" className="mx-auto max-w-4xl scroll-mt-24 px-5 py-16 md:py-20">
-          <h2 className="text-4xl font-extrabold tracking-tight md:text-5xl">Pick a time, or have us reach out.</h2>
-          <p className="mt-4 max-w-xl text-white/70">Tap your answers. Type only at the end. Fifteen minutes, a straight price, and no pressure to buy on the call.</p>
-          <div className="mt-9">
-            {DAYSCHEDULE_URL ? (
-              <a href={DAYSCHEDULE_URL} target="_blank" rel="noreferrer" className="inline-block rounded-full bg-[#1d6fff] px-7 py-3.5 text-sm font-bold hover:bg-[#3a80ff]">Pick a time</a>
-            ) : (
-              <BookingFlow key={preset ?? selected.name} presetNeed={preset ?? selected.name} />
-            )}
-          </div>
-        </section>
-
-        <section className="border-y border-white/10 bg-gradient-to-br from-[#0b2f73] to-[#07090c]">
-          <div className="mx-auto max-w-6xl px-5 py-16 text-center md:py-20">
-            <p className="text-xs font-extrabold tracking-[0.24em] text-[#9fc2ff]">FOR BUSINESS OWNERS</p>
-            <h2 className="mx-auto mt-4 max-w-2xl text-4xl font-extrabold tracking-tight">Get offers before they post.</h2>
-            <p className="mx-auto mt-4 max-w-xl text-white/75">Do not miss a discounted investment in your business. Elge offers, open build spots, and simple ways to get more clients go to the business list first — a booking site at launch pricing can pay for itself with one job. Business inboxes only.</p>
-            <OffersSignup />
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-4xl px-5 py-16 md:py-20">
-          <h2 className="text-3xl font-extrabold tracking-tight">Questions</h2>
-          <div className="mt-8 divide-y divide-white/10">
-            {[
-              ["How much does a website cost?", "Booking sites start at only $99 setup then only $20 a month for Template, or only $500 one time for Custom. Launch Sites start from $750. You get a fixed quote before anything starts, never an hourly bill."],
-              ["How fast can it be live?", "Your free preview is usually ready in 2 business days. Once you approve it, most sites go live within a week."],
-              ["What does the AI receptionist actually do?", "It answers your business line when you cannot, in English or Spanish. It answers common questions, collects the caller details, books appointments, and sends you a summary. Every missed call also gets an instant text back."],
-              ["Do I have to pay monthly?", "No. Custom builds are one time, and hosting with small changes is optional at only $30 a month. Template booking sites run only $20 a month with hosting included. The AI receptionist has a monthly fee because it runs on phone and AI services every month."],
-              ["Can I break the cost into payments?", "Yes. Spreading payments costs more overall, and the numbers are fixed in writing before anything starts. A Custom booking site runs $99 setup + $69 a month for 12 months ($927 total, hosting included) and a Launch Site $149 setup + $89 a month for 12 months ($1,217 total) — the site is yours after the term. Template booking stays $99 + $20 a month with no term; cancel anytime and the site goes offline."],
-              ["I already have a website. Can you redo it?", "Yes. We can rebuild it, add online booking, or fix what is broken, and we will show you a preview before you commit."],
-            ].map(([q, a]) => (
-              <details key={q} className="group py-5">
-                <summary className="cursor-pointer list-none text-lg font-semibold marker:hidden">{q}</summary>
-                <p className="mt-3 leading-relaxed text-white/65">{a}</p>
-              </details>
+                <p className="font-bold text-[#9fc2ff]">{service.price}</p>
+              </div>
             ))}
           </div>
+          <p className="mt-6 text-sm text-white/55">See it before you pay. Free preview first, and if you do not love it, you owe nothing.</p>
+        </section>
+
+        <section className="mx-auto max-w-5xl px-5 pb-14">
+          <h2 className="text-3xl font-extrabold tracking-tight">Booking sites</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <article className="rounded-3xl border border-white/10 bg-white/[0.03] p-7">
+              <h3 className="text-lg font-bold">Template Booking Site</h3>
+              <p className="mt-4 text-4xl font-extrabold">only $99 <span className="text-base font-semibold text-white/60">setup</span></p>
+              <p className="mt-2 text-white/70">then only $20 a month. Hosting and small changes included.</p>
+              <p className="mt-4 text-sm font-semibold text-[#9fc2ff]">only $339 your first year</p>
+            </article>
+            <article className="rounded-3xl border border-[#4c8dff]/50 bg-[#1d6fff]/10 p-7">
+              <h3 className="text-lg font-bold">Custom Booking Site</h3>
+              <p className="mt-4 text-4xl font-extrabold">only $500 <span className="text-base font-semibold text-white/60">one time</span></p>
+              <p className="mt-2 text-white/70">Built for you, with dashboard, deposits, and reminders. You own it.</p>
+              <p className="mt-4 text-sm font-semibold text-[#9fc2ff]">only $860 your first year with hosting</p>
+            </article>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-5xl px-5 pb-14">
+          <h2 className="text-3xl font-extrabold tracking-tight">Recent work</h2>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            <a href="https://gracefulfloret.com" target="_blank" rel="noreferrer" className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 hover:border-white/30">
+              <h3 className="text-lg font-bold">Graceful Floret</h3>
+              <p className="mt-2 text-white/65">Houston bouquet business. Menu, bouquet builder, and order requests.</p>
+            </a>
+            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-7">
+              <h3 className="text-lg font-bold">PitchTrace</h3>
+              <p className="mt-2 text-white/65">Our own product. Pitch tracking and analysis for pitchers.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="book" className="mx-auto max-w-3xl scroll-mt-10 px-5 pb-16">
+          <h2 className="text-3xl font-extrabold tracking-tight">Schedule a call</h2>
+          <p className="mt-2 text-white/65">Fifteen minutes. Straight price, no pressure.</p>
+          <div className="mt-8"><BookingFlow /></div>
+          <div className="mt-12 border-t border-white/10 pt-10"><OffersSignup /></div>
         </section>
       </main>
 
       <footer className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-10 text-sm text-white/60">
-          <p className="flex items-center gap-2.5 font-extrabold tracking-[0.22em] text-white"><img src={logoSmall} alt="Elge Studio logo" className="h-9 w-9 rounded-full object-cover" />ELGE STUDIO</p>
-          <p>Houston, Texas</p>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-white">{CONTACT_EMAIL}</a>
-          <a href="https://instagram.com/elgestudios" target="_blank" rel="noreferrer" className="hover:text-white">@elgestudios</a>
-          <a href="#book" className="rounded-full bg-white px-5 py-2.5 font-bold text-black hover:bg-[#dbe7ff]">Schedule a call</a>
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm text-white/55">
+          <p className="font-extrabold tracking-[0.22em] text-white">ELGE STUDIO</p>
+          <p>Houston, Texas · <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
         </div>
-        <p className="mx-auto max-w-6xl px-5 pb-24 text-xs text-white/35 md:pb-8">Hero photo by Tim Douglas on Pexels.</p>
       </footer>
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[#07090c]/92 p-3 backdrop-blur md:hidden">
-        <div className="grid grid-cols-2 gap-2">
-          <a href="#book" className="rounded-full bg-[#1d6fff] px-5 py-3.5 text-center text-sm font-bold">Schedule a call</a>
-          <a href="https://instagram.com/elgestudios" target="_blank" rel="noreferrer" className="rounded-full border border-white/25 px-5 py-3.5 text-center text-sm font-bold">DM BUILD</a>
-        </div>
-      </div>
     </div>
   );
 }
