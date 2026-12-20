@@ -346,7 +346,7 @@ const SERVICES = [
     name: "Launch Site",
     price: "from $750",
     pitch: "A full site for your whole shop. Sell products online without being locked into Shopify, or get found on Google and turn searches into calls.",
-    includes: ["Up to 5 pages, written for you", "Product pages and online selling if you want it", "Click to call, map, hours and reviews", "Your domain, hosting and SSL set up", "Google Business Profile tune up", "Or split it: $149 setup + $69 a month for 12 months, $977 total"],
+    includes: ["Up to 5 pages, written for you", "Product pages and online selling if you want it", "Click to call, map, hours and reviews", "Your domain, hosting and SSL set up", "Google Business Profile tune up", "Or split it: $149 setup + $89 a month for 12 months, $1,217 total"],
   },
   {
     name: "Booking Site",
@@ -359,7 +359,7 @@ const SERVICES = [
     name: "Shopify Store Setup",
     price: "Quoted per project",
     pitch: "A product store with shipping, inventory and checkout, built inside Shopify so you can run it yourself after handoff.",
-    includes: ["Products, shipping and inventory configured", "Theme set up in your brand", "Checkout, taxes and payments connected", "You own the Shopify account", "Payment plan example: $149 setup + $69 a month for 12 months on a $750 quote — Shopify's own fees stay yours"],
+    includes: ["Products, shipping and inventory configured", "Theme set up in your brand", "Checkout, taxes and payments connected", "You own the Shopify account", "Payment plan example: $149 setup + $89 a month for 12 months on a $750 quote — Shopify's own fees stay yours"],
   },
   {
     name: "AI Receptionist",
@@ -439,7 +439,7 @@ export default function App() {
               <a href={selected.href || "#book"} className="mt-8 inline-block rounded-full bg-white px-7 py-3.5 text-sm font-bold text-black hover:bg-[#dbe7ff]">{selected.href ? "See booking pricing" : `Start with ${selected.name}`}</a>
             </article>
           </div>
-          <p className="mt-6 text-sm text-white/55">Optional care plan for any site: $79 a month for hosting, security updates, small edits each month, and a real person to text when something needs changing. Need to split a project into payments? A payment plan can be discussed on any quote — fixed total first, payments after.</p>
+          <p className="mt-6 text-sm text-white/55">Payment plans available on Custom booking, Launch and Shopify builds — real terms on each card, fixed in writing before anything starts.</p>
         </section>
 
         <section id="booking-pricing" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-16 md:pb-20">
@@ -467,7 +467,7 @@ export default function App() {
               <p className="mt-1 text-black/75">one time, optional only $30 a month</p>
               <p className="mt-5 text-lg font-bold">only $860 your first year with hosting</p>
               <p className="text-black/70">then only $360 a year</p>
-              <p className="mt-4 rounded-2xl bg-black/10 px-4 py-3 text-sm font-bold">Or spread it: $99 setup + $49 a month for 12 months — $687 total. The site is yours after the term.</p>
+              <p className="mt-4 rounded-2xl bg-black/10 px-4 py-3 text-sm font-bold">Or spread it: $99 setup + $69 a month for 12 months — $927 total, hosting included. The site is yours after the term.</p>
               <ul className="mt-6 space-y-2.5 text-sm leading-relaxed text-black/85">
                 <li>Built for your business, dashboard included</li>
                 <li>Deposits and reminders included</li>
@@ -564,7 +564,7 @@ export default function App() {
               ["How fast can it be live?", "Your free preview is usually ready in 2 business days. Once you approve it, most sites go live within a week."],
               ["What does the AI receptionist actually do?", "It answers your business line when you cannot, in English or Spanish. It answers common questions, collects the caller details, books appointments, and sends you a summary. Every missed call also gets an instant text back."],
               ["Do I have to pay monthly?", "No. Custom builds are one time, and hosting with small changes is optional at only $30 a month. Template booking sites run only $20 a month with hosting included. The AI receptionist has a monthly fee because it runs on phone and AI services every month."],
-              ["Can I break the cost into payments?", "Yes. Spreading payments costs a little more overall, and the numbers are fixed in writing before anything starts. A Custom booking site can run $99 setup + $49 a month for 12 months ($687 total) and a Launch Site $149 setup + $69 a month for 12 months ($977 total) — the site is yours after the term. Template booking stays $99 + $20 a month with no term; cancel anytime and the site goes offline."],
+              ["Can I break the cost into payments?", "Yes. Spreading payments costs more overall, and the numbers are fixed in writing before anything starts. A Custom booking site runs $99 setup + $69 a month for 12 months ($927 total, hosting included) and a Launch Site $149 setup + $89 a month for 12 months ($1,217 total) — the site is yours after the term. Template booking stays $99 + $20 a month with no term; cancel anytime and the site goes offline."],
               ["I already have a website. Can you redo it?", "Yes. We can rebuild it, add online booking, or fix what is broken, and we will show you a preview before you commit."],
             ].map(([q, a]) => (
               <details key={q} className="group py-5">
