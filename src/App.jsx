@@ -163,49 +163,30 @@ function CallCalendar({ day, time, onDay, onTime }) {
   );
 }
 
-function BookingFlow({ presetNeed = "" }) {
-  const [step, setStep] = useState(presetNeed ? 1 : 0);
+function BookingFlow() {
+  const [step, setStep] = useState(0);
   const [state, setState] = useState("idle");
   const [turnstileToken, setTurnstileToken] = useState("");
-  const [pick, setPick] = useState({
-    need: presetNeed,
-    how: "",
-    day: "",
-    time: "",
-    exact: "",
-    name: "",
-    business: "",
-    contact: "",
-    email: "",
-    gotcha: "",
-  });
+  const [pick, setPick] = useState({ need: "", method: "", day: "", time: "", name: "", business: "", contact: "", email: "", gotcha: "" });
   const set = (key, value) => setPick((p) => ({ ...p, [key]: value }));
-  const choose = (key, value, next) => {
-    set(key, value);
-    setStep(next);
-  };
-
   const submit = async (e) => {
     e.preventDefault();
     setState("sending");
     try {
-      await sendLead(pick.how === "Let's plan" ? "schedule-a-call" : "have-elge-reach-out", [
+      await sendLead(pick.method === "Call" ? "schedule-a-call" : "have-elge-reach-out", [
         ["Name", pick.name],
         ["Business", pick.business],
         ["Email", pick.email],
-        ["Phone or Instagram", pick.contact],
+        ["Phone", pick.contact],
         ["Interested in", pick.need],
+        ["Best contact method", pick.method],
         ["Preferred call day", pick.day],
         ["Preferred call time Central", pick.time],
-        ["Exact time typed", pick.exact],
         ["_gotcha", pick.gotcha],
       ], turnstileToken);
       setState("sent");
-    } catch {
-      setState("error");
-    }
+    } catch { setState("error"); }
   };
-
   if (state === "sent") {
     return (
       <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-8 text-center">
@@ -214,86 +195,45 @@ function BookingFlow({ presetNeed = "" }) {
       </div>
     );
   }
-
-  const totalSteps = pick.how === "Let's plan" ? 4 : 3;
-
   return (
     <form onSubmit={submit} className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8">
       <input type="text" name="company_website" tabIndex={-1} autoComplete="off" className="hidden" value={pick.gotcha} onChange={(e) => set("gotcha", e.target.value)} aria-hidden="true" />
       <div className="mb-7 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.16em] text-white/50">
-        <span>Step {step + 1} of {totalSteps}</span>
-        {step > 0 && (
-          <button type="button" onClick={() => setStep(step - 1)} className="rounded-full border border-white/15 px-4 py-1.5 text-white/75 hover:border-white/45">
-            Back
-          </button>
-        )}
+        <span>Step {step + 1} of 2</span>
+        {step > 0 && <button type="button" onClick={() => setStep(0)} className="rounded-full border border-white/15 px-4 py-1.5 text-white/75 hover:border-white/45">Back</button>}
       </div>
       <div className="mb-8 h-1 overflow-hidden rounded-full bg-white/10">
-        <div className="h-full rounded-full bg-[#1d6fff] transition-all" style={{ width: `${((step + 1) / totalSteps) * 100}%` }} />
+        <div className="h-full rounded-full bg-[#1d6fff] transition-all" style={{ width: `${((step + 1) / 2) * 100}%` }} />
       </div>
-
       {step === 0 && (
-        <div>
-          <h3 className="mb-5 text-2xl font-bold">What do you need?</h3>
-          <ChoiceButtons
-            options={["Booking Site", "Website or Shop", "AI Receptionist", "Not sure"]}
-            value={pick.need}
-            onPick={(v) => choose("need", v, 1)}
-          />
-          <p className="mt-5 text-sm text-white/55">Tap one. That is most of the work done.</p>
+        <div className="space-y-5">
+          <h3 className="text-2xl font-bold">What do you need?</h3>
+          <ChoiceButtons options={["Booking Site", "Website or Shop", "AI Receptionist", "Not sure"]} value={pick.need} onPick={(v) => set("need", v)} />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div><label className={labelClass} htmlFor="flow-name">Your name</label><input id="flow-name" className={inputClass} value={pick.name} onChange={(e) => set("name", e.target.value)} placeholder="Your name" /></div>
+            <div><label className={labelClass} htmlFor="flow-business">Business name</label><input id="flow-business" className={inputClass} value={pick.business} onChange={(e) => set("business", e.target.value)} placeholder="Your business" /></div>
+          </div>
+          <button type="button" disabled={!pick.need || !pick.name || !pick.business} onClick={() => setStep(1)} className="w-full rounded-full bg-white px-6 py-3.5 text-sm font-bold text-black hover:bg-[#dbe7ff] disabled:opacity-40">Continue</button>
         </div>
       )}
-
       {step === 1 && (
-        <div>
-          <h3 className="mb-5 text-2xl font-bold">How should we start?</h3>
-          <ChoiceButtons
-            options={["Let's plan", "Have Elge reach out"]}
-            value={pick.how}
-            onPick={(v) => choose("how", v, 2)}
-          />
-          <p className="mt-5 text-sm text-white/55">Fifteen minutes on a call, or we reach out first. No pressure to buy either way.</p>
-        </div>
-      )}
-
-      {step === 2 && pick.how === "Let's plan" && (
-        <div className="space-y-6">
-          <h3 className="text-2xl font-bold">Pick your day and time</h3>
-          <CallCalendar day={pick.day} time={pick.time} onDay={(v) => set("day", v)} onTime={(v) => set("time", v)} />
-          <button type="button" disabled={!pick.day || !pick.time} onClick={() => setStep(3)} className="w-full rounded-full bg-white px-6 py-3.5 text-sm font-bold text-black transition hover:bg-[#dbe7ff] disabled:opacity-40">
-            Continue
-          </button>
-          <p className="text-center text-xs text-white/45">We confirm your call by email and send a reminder before it.</p>
-        </div>
-      )}
-
-      {((step === 2 && pick.how !== "Let's plan") || step === 3) && (
-        <div className="space-y-4">
-          <h3 className="text-2xl font-bold">Last step. Where do we send it?</h3>
-          <p className="text-sm text-white/60">
-            {pick.need} · {pick.how}
-            {pick.day ? ` · ${pick.day} at ${pick.time} Central` : ""}
-          </p>
-          <div>
-            <label className={labelClass} htmlFor="flow-name">Your name</label>
-            <input id="flow-name" required className={inputClass} value={pick.name} onChange={(e) => set("name", e.target.value)} placeholder="Your name" />
-          </div>
-          <div>
-            <label className={labelClass} htmlFor="flow-business">Business name</label>
-            <input id="flow-business" required className={inputClass} value={pick.business} onChange={(e) => set("business", e.target.value)} placeholder="Your business" />
-          </div>
-          <div>
-            <label className={labelClass} htmlFor="flow-email">Email</label>
-            <input id="flow-email" required type="email" className={inputClass} value={pick.email} onChange={(e) => set("email", e.target.value)} placeholder="you@yourbusiness.com" />
-          </div>
-          <div>
-            <label className={labelClass} htmlFor="flow-contact">Phone or Instagram, optional</label>
-            <input id="flow-contact" className={inputClass} value={pick.contact} onChange={(e) => set("contact", e.target.value)} placeholder="Optional, if you prefer a text or DM" />
-          </div>
+        <div className="space-y-5">
+          <h3 className="text-2xl font-bold">Best contact method?</h3>
+          <ChoiceButtons options={["Call", "Text", "Email"]} value={pick.method} onPick={(v) => set("method", v)} cols="grid-cols-3" />
+          {pick.method === "Call" && (
+            <div className="space-y-4">
+              <CallCalendar day={pick.day} time={pick.time} onDay={(v) => set("day", v)} onTime={(v) => set("time", v)} />
+              <div><label className={labelClass} htmlFor="flow-phone">Phone number</label><input id="flow-phone" required className={inputClass} value={pick.contact} onChange={(e) => set("contact", e.target.value)} placeholder="Best number to call" /></div>
+            </div>
+          )}
+          {pick.method === "Text" && (
+            <div><label className={labelClass} htmlFor="flow-phone">Phone number</label><input id="flow-phone" required className={inputClass} value={pick.contact} onChange={(e) => set("contact", e.target.value)} placeholder="Best number to text" /></div>
+          )}
+          {pick.method && (
+            <div><label className={labelClass} htmlFor="flow-email">Email</label><input id="flow-email" required type="email" className={inputClass} value={pick.email} onChange={(e) => set("email", e.target.value)} placeholder="you@yourbusiness.com" /></div>
+          )}
           <TurnstileWidget onToken={setTurnstileToken} />
-          <button type="submit" disabled={state === "sending"} className="w-full rounded-full bg-[#1d6fff] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#3a80ff] disabled:opacity-60">
-            {state === "sending" ? "Sending" : pick.how === "Let's plan" ? "Request my call" : "Have Elge reach out"}
-          </button>
+          <button type="submit" disabled={state === "sending" || !pick.method || (pick.method === "Call" && (!pick.day || !pick.time))} className="w-full rounded-full bg-[#1d6fff] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#4c8dff] disabled:opacity-40">{state === "sending" ? "Sending" : "Let's plan!"}</button>
           {state === "error" && <p className="text-sm text-red-300">Your email app should open with everything filled in. Tap send there and it comes straight to us.</p>}
           <p className="text-center text-xs text-white/45">Your info stays with Elge Studio. No spam.</p>
         </div>
@@ -455,7 +395,7 @@ export default function App() {
           <div className="relative mx-auto max-w-5xl px-5 pb-20 pt-16 md:pb-28 md:pt-24">
             <h1 className="max-w-3xl text-5xl font-extrabold leading-[1.02] tracking-tight md:text-7xl">More clients. Less busywork.</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">Websites, booking, and AI for service businesses. Founder led in Houston.</p>
-            <a href="#book" className="mt-8 inline-block rounded-full bg-[#1d6fff] px-8 py-4 text-sm font-bold text-white hover:bg-[#4c8dff]">Schedule a call</a>
+            <a href="#book" className="mt-8 inline-block rounded-full bg-[#1d6fff] px-8 py-4 text-sm font-bold text-white hover:bg-[#4c8dff]">Let's plan!</a>
           </div>
         </section>
 
