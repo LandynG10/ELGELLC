@@ -343,6 +343,65 @@ function OffersSignup() {
   );
 }
 
+
+function GiveawayPopup() {
+  const [open, setOpen] = useState(false);
+  const [form, setForm] = useState({ business: "", email: "", gotcha: "" });
+  const [state, setState] = useState("idle");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  useEffect(() => {
+    if (sessionStorage.getItem("elge-giveaway-seen")) return;
+    const timer = setTimeout(() => setOpen(true), 10000);
+    return () => clearTimeout(timer);
+  }, []);
+  const close = () => { sessionStorage.setItem("elge-giveaway-seen", "1"); setOpen(false); };
+  const submit = async (e) => {
+    e.preventDefault();
+    setState("sending");
+    try {
+      await sendLead("business-offers-list", [
+        ["Business", form.business],
+        ["Email", form.email],
+        ["List", "Free booking site giveaway popup"],
+        ["_gotcha", form.gotcha],
+      ], turnstileToken);
+      setState("sent");
+      sessionStorage.setItem("elge-giveaway-seen", "1");
+    } catch { setState("error"); }
+  };
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-4 sm:items-center" role="dialog" aria-modal="true" aria-label="Win a free booking site">
+      <div className="relative grid w-full max-w-2xl overflow-hidden rounded-3xl bg-[#0b0e13] shadow-2xl md:grid-cols-2">
+        <img src={HERO_PHOTO} alt="" className="hidden h-full w-full object-cover md:block" />
+        <div className="p-7">
+          <button type="button" onClick={close} aria-label="Close" className="absolute right-4 top-4 rounded-full bg-white/10 px-3 py-1 text-sm font-bold hover:bg-white/20">×</button>
+          {state === "sent" ? (
+            <div>
+              <h3 className="text-3xl font-extrabold tracking-tight">You are entered.</h3>
+              <p className="mt-3 text-white/65">Winner gets picked from business inboxes only. Good luck.</p>
+              <button type="button" onClick={close} className="mt-6 rounded-full bg-white px-6 py-3 text-sm font-bold text-black">Done</button>
+            </div>
+          ) : (
+            <form onSubmit={submit} className="space-y-3">
+              <p className="text-xs font-extrabold tracking-[0.2em] text-[#9fc2ff]">MONTHLY GIVEAWAY</p>
+              <h3 className="text-3xl font-extrabold leading-tight tracking-tight">Win a free booking site</h3>
+              <p className="text-white/65">One business wins every month. Enter with your business email, plus get offers before they post.</p>
+              <input type="text" name="company_website" tabIndex={-1} autoComplete="off" className="hidden" value={form.gotcha} onChange={(e) => setForm({ ...form, gotcha: e.target.value })} aria-hidden="true" />
+              <input required aria-label="Business name" className={inputClass} placeholder="Business name" value={form.business} onChange={(e) => setForm({ ...form, business: e.target.value })} />
+              <input required type="email" aria-label="Business email" className={inputClass} placeholder="Business email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+              <TurnstileWidget onToken={setTurnstileToken} />
+              <button type="submit" disabled={state === "sending"} className="w-full rounded-full bg-[#1d6fff] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#4c8dff] disabled:opacity-60">{state === "sending" ? "Entering" : "Enter me to win"}</button>
+              {state === "error" && <p className="text-sm text-red-300">That did not send. Try the form at the bottom of the page.</p>}
+              <p className="text-xs text-white/45">Business owners only. No spam, unsubscribe anytime.</p>
+            </form>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const SERVICES = [
   {
     name: "Launch Site",
@@ -462,6 +521,7 @@ export default function App() {
           <p>Houston, Texas · <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
         </div>
       </footer>
+      <GiveawayPopup />
     </div>
   );
 }
