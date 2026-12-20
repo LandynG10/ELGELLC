@@ -201,7 +201,9 @@ export default function ContactForm() {
               <div>
                 <span className={labelClass}>Interested in</span>
                 <div className="grid grid-cols-2 gap-2">
-                  {PROJECT_TYPES.map((type) => (
+                  {PROJECT_TYPES.flatMap((type) =>
+                    type === "Booking Site" ? ["Template booking site", "Custom booking site"] : [type]
+                  ).map((type) => (
                     <button
                       key={type}
                       type="button"

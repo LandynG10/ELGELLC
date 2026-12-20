@@ -236,7 +236,7 @@ function BookingFlow({ presetNeed = "" }) {
         <div>
           <h3 className="mb-5 text-2xl font-bold">What do you need?</h3>
           <ChoiceButtons
-            options={["Booking Site", "Launch Site", "AI Receptionist", "Custom Software", "Order Site or Shop", "Not sure"]}
+            options={["Template booking site", "Custom booking site", "Launch Site", "AI Receptionist", "Custom Software", "Order Site or Shop", "Not sure"]}
             value={pick.need}
             onPick={(v) => choose("need", v, 1)}
           />
@@ -371,7 +371,9 @@ const SERVICES = [
 
 export default function App() {
   const [selected, setSelected] = useState(SERVICES[1]);
-  const pickService = (service) => { setSelected(service); document.getElementById("services")?.scrollIntoView({ behavior: "smooth" }); };
+  const [preset, setPreset] = useState(null);
+  const pickService = (service) => { setSelected(service); setPreset(null); document.getElementById("services")?.scrollIntoView({ behavior: "smooth" }); };
+  const chooseService = (service) => { setSelected(service); setPreset(null); };
   return (
     <div className="min-h-screen bg-[#07090c] font-sans text-white">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#07090c]/85 backdrop-blur">
@@ -414,7 +416,7 @@ export default function App() {
           <div className="mt-10 grid gap-5 lg:grid-cols-[1fr_1.4fr]">
             <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
               {SERVICES.map((service) => (
-                <button key={service.name} type="button" aria-pressed={selected.name === service.name} onClick={() => setSelected(service)} className={`rounded-3xl border p-5 text-left transition ${selected.name === service.name ? "border-[#4c8dff] bg-[#1d6fff]" : "border-white/10 bg-white/[0.04] hover:border-white/35"}`}>
+                <button key={service.name} type="button" aria-pressed={selected.name === service.name} onClick={() => chooseService(service)} className={`rounded-3xl border p-5 text-left transition ${selected.name === service.name ? "border-[#4c8dff] bg-[#1d6fff]" : "border-white/10 bg-white/[0.04] hover:border-white/35"}`}>
                   <span className="block text-base font-bold md:text-xl">{service.name}</span>
                   <span className={`mt-1 block text-sm font-semibold ${selected.name === service.name ? "text-white/85" : "text-[#9fc2ff]"}`}>{service.price}</span>
                 </button>
@@ -450,7 +452,7 @@ export default function App() {
                 <li>Hosting and small changes included</li>
                 <li>Fastest way to start taking bookings</li>
               </ul>
-              <a href="#book" className="mt-8 inline-block rounded-full bg-white px-7 py-3.5 text-sm font-bold text-black hover:bg-[#dbe7ff]">Start with Template</a>
+              <a href="#book" onClick={() => setPreset("Template booking site")} className="mt-8 inline-block rounded-full bg-white px-7 py-3.5 text-sm font-bold text-black hover:bg-[#dbe7ff]">Start with Template</a>
             </article>
             <article className="rounded-3xl bg-gradient-to-br from-[#f4f6f8] to-[#9aa6b2] p-7 text-[#0a0f16] md:p-9">
               <p className="text-xs font-extrabold tracking-[0.18em] text-black/60">CUSTOM BOOKING SITE</p>
@@ -464,7 +466,7 @@ export default function App() {
                 <li>Hosting and up to two small changes a month on the optional plan</li>
                 <li>You own the site</li>
               </ul>
-              <a href="#book" className="mt-8 inline-block rounded-full bg-black px-7 py-3.5 text-sm font-bold text-white hover:bg-[#1d6fff]">Build custom</a>
+              <a href="#book" onClick={() => setPreset("Custom booking site")} className="mt-8 inline-block rounded-full bg-black px-7 py-3.5 text-sm font-bold text-white hover:bg-[#1d6fff]">Build custom</a>
             </article>
           </div>
           <p className="mt-6 text-center text-sm text-white/60">One extra booking a month can cover the monthly cost.</p>
@@ -532,7 +534,7 @@ export default function App() {
             {DAYSCHEDULE_URL ? (
               <a href={DAYSCHEDULE_URL} target="_blank" rel="noreferrer" className="inline-block rounded-full bg-[#1d6fff] px-7 py-3.5 text-sm font-bold hover:bg-[#3a80ff]">Pick a time</a>
             ) : (
-              <BookingFlow key={selected.name} presetNeed={selected.name} />
+              <BookingFlow key={preset ?? selected.name} presetNeed={preset ?? selected.name} />
             )}
           </div>
         </section>
