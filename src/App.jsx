@@ -236,7 +236,7 @@ function BookingFlow({ presetNeed = "" }) {
         <div>
           <h3 className="mb-5 text-2xl font-bold">What do you need?</h3>
           <ChoiceButtons
-            options={["Template booking site", "Custom booking site", "Launch Site", "AI Receptionist", "Custom Software", "Order Site or Shop", "Not sure"]}
+            options={["Template booking site", "Custom booking site", "Launch Site", "Shopify Store Setup", "AI Receptionist", "Custom Software", "Order Site or Shop", "Not sure"]}
             value={pick.need}
             onPick={(v) => choose("need", v, 1)}
           />
@@ -352,8 +352,14 @@ const SERVICES = [
     name: "Booking Site",
     price: "from only $99 setup",
     pitch: "Customers book online, so you stop losing jobs to phone tag and DMs.",
-    includes: ["Template only $20 a month, only $339 first year", "Custom only $500 one time, only $860 first year with hosting", "Deposits and reminders on Custom", "Full booking pricing below"],
+    includes: ["Template only $20 a month, only $339 first year", "Custom only $500 one time, only $860 first year with hosting", "Deposits and reminders on Custom", "Custom local order sites quoted here too", "Full booking pricing below"],
     href: "#booking-pricing",
+  },
+  {
+    name: "Shopify Store Setup",
+    price: "Quoted per project",
+    pitch: "A product store with shipping, inventory and checkout, built inside Shopify so you can run it yourself after handoff.",
+    includes: ["Products, shipping and inventory configured", "Theme set up in your brand", "Checkout, taxes and payments connected", "You own the Shopify account"],
   },
   {
     name: "AI Receptionist",
