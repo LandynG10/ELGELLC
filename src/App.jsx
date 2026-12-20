@@ -189,7 +189,7 @@ function BookingFlow({ presetNeed = "" }) {
     e.preventDefault();
     setState("sending");
     try {
-      await sendLead(pick.how === "Schedule a call" ? "schedule-a-call" : "have-elge-reach-out", [
+      await sendLead(pick.how === "Book a time" ? "schedule-a-call" : "have-elge-reach-out", [
         ["Name", pick.name],
         ["Business", pick.business],
         ["Email", pick.email],
@@ -215,7 +215,7 @@ function BookingFlow({ presetNeed = "" }) {
     );
   }
 
-  const totalSteps = pick.how === "Schedule a call" ? 4 : 3;
+  const totalSteps = pick.how === "Book a time" ? 4 : 3;
 
   return (
     <form onSubmit={submit} className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8">
@@ -248,7 +248,7 @@ function BookingFlow({ presetNeed = "" }) {
         <div>
           <h3 className="mb-5 text-2xl font-bold">How should we start?</h3>
           <ChoiceButtons
-            options={["Schedule a call", "Have Elge reach out"]}
+            options={["Book a time", "Have Elge reach out"]}
             value={pick.how}
             onPick={(v) => choose("how", v, 2)}
           />
@@ -256,7 +256,7 @@ function BookingFlow({ presetNeed = "" }) {
         </div>
       )}
 
-      {step === 2 && pick.how === "Schedule a call" && (
+      {step === 2 && pick.how === "Book a time" && (
         <div className="space-y-6">
           <h3 className="text-2xl font-bold">Pick your day and time</h3>
           <CallCalendar day={pick.day} time={pick.time} onDay={(v) => set("day", v)} onTime={(v) => set("time", v)} />
@@ -267,7 +267,7 @@ function BookingFlow({ presetNeed = "" }) {
         </div>
       )}
 
-      {((step === 2 && pick.how !== "Schedule a call") || step === 3) && (
+      {((step === 2 && pick.how !== "Book a time") || step === 3) && (
         <div className="space-y-4">
           <h3 className="text-2xl font-bold">Last step. Where do we send it?</h3>
           <p className="text-sm text-white/60">
@@ -292,7 +292,7 @@ function BookingFlow({ presetNeed = "" }) {
           </div>
           <TurnstileWidget onToken={setTurnstileToken} />
           <button type="submit" disabled={state === "sending"} className="w-full rounded-full bg-[#1d6fff] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#3a80ff] disabled:opacity-60">
-            {state === "sending" ? "Sending" : pick.how === "Schedule a call" ? "Request my call" : "Have Elge reach out"}
+            {state === "sending" ? "Sending" : pick.how === "Book a time" ? "Request my call" : "Have Elge reach out"}
           </button>
           {state === "error" && <p className="text-sm text-red-300">Your email app should open with everything filled in. Tap send there and it comes straight to us.</p>}
           <p className="text-center text-xs text-white/45">Your info stays with Elge Studio. No spam.</p>
@@ -447,8 +447,8 @@ export default function App() {
         </section>
 
         <section id="book" className="mx-auto max-w-3xl scroll-mt-10 px-5 pb-16">
-          <h2 className="text-3xl font-extrabold tracking-tight">Schedule a call</h2>
-          <p className="mt-2 text-white/65">Fifteen minutes. Straight price, no pressure.</p>
+          <h2 className="text-3xl font-extrabold tracking-tight">Talk to Elge</h2>
+          <p className="mt-2 text-white/65">Book a fifteen minute call, or have us reach out first. Straight price, no pressure.</p>
           <div className="mt-8"><BookingFlow /></div>
           <div className="mt-12 border-t border-white/10 pt-10"><OffersSignup /></div>
         </section>
