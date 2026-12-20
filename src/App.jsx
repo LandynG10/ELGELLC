@@ -543,7 +543,7 @@ export default function App() {
           <div className="mx-auto max-w-6xl px-5 py-16 text-center md:py-20">
             <p className="text-xs font-extrabold tracking-[0.24em] text-[#9fc2ff]">FOR BUSINESS OWNERS</p>
             <h2 className="mx-auto mt-4 max-w-2xl text-4xl font-extrabold tracking-tight">Get offers before they post.</h2>
-            <p className="mx-auto mt-4 max-w-xl text-white/75">Join the business list for Elge offers, open build spots, and simple ways to get more clients. Business inboxes only.</p>
+            <p className="mx-auto mt-4 max-w-xl text-white/75">Do not miss a discounted investment in your business. Elge offers, open build spots, and simple ways to get more clients go to the business list first — a booking site at launch pricing can pay for itself with one job. Business inboxes only.</p>
             <OffersSignup />
           </div>
         </section>
