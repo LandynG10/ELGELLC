@@ -284,6 +284,43 @@ function OffersSignup() {
 }
 
 
+
+function FreeSiteApply() {
+  const [form, setForm] = useState({ name: "", business: "", email: "", social: "", gotcha: "" });
+  const [state, setState] = useState("idle");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const submit = async (e) => {
+    e.preventDefault();
+    setState("sending");
+    try {
+      await sendLead("business-offers-list", [
+        ["Name", form.name],
+        ["Business", form.business],
+        ["Email", form.email],
+        ["Instagram or website", form.social],
+        ["List", "Free booking site application"],
+        ["_gotcha", form.gotcha],
+      ], turnstileToken);
+      setState("sent");
+    } catch { setState("error"); }
+  };
+  if (state === "sent") return <p className="mt-7 text-lg font-semibold">Application in. We review every one and reach out if you are picked.</p>;
+  return (
+    <form onSubmit={submit} className="mt-7 space-y-3">
+      <input type="text" name="company_website" tabIndex={-1} autoComplete="off" className="hidden" value={form.gotcha} onChange={(e) => setForm({ ...form, gotcha: e.target.value })} aria-hidden="true" />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <input required aria-label="Your name" className={inputClass} placeholder="Your name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+        <input required aria-label="Business name" className={inputClass} placeholder="Business name" value={form.business} onChange={(e) => setForm({ ...form, business: e.target.value })} />
+        <input required type="email" aria-label="Email" className={inputClass} placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+        <input aria-label="Instagram or website" className={inputClass} placeholder="Instagram or website" value={form.social} onChange={(e) => setForm({ ...form, social: e.target.value })} />
+      </div>
+      <TurnstileWidget onToken={setTurnstileToken} />
+      <button type="submit" disabled={state === "sending"} className="w-full rounded-full bg-[#1d6fff] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#4c8dff] disabled:opacity-60">{state === "sending" ? "Applying" : "Apply for my free booking site"}</button>
+      {state === "error" && <p className="text-sm text-red-300">That did not send. Email us and we will get you in.</p>}
+    </form>
+  );
+}
+
 function GiveawayPopup() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ business: "", email: "", gotcha: "" });
@@ -427,6 +464,36 @@ export default function App() {
               <p className="mt-2 text-white/70">Built for you, with dashboard, deposits, and reminders. You own it.</p>
               <p className="mt-4 text-sm font-semibold text-[#9fc2ff]">only $860 your first year with hosting</p>
             </article>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-5xl px-5 pb-14">
+          <h2 className="text-3xl font-extrabold tracking-tight">Recent work</h2>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            <a href="https://gracefulfloret.com" target="_blank" rel="noreferrer" className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] hover:border-white/30">
+              <img src="https://gracefulfloret.com/og-logo.jpg?v=1" alt="Graceful Floret site preview" className="h-44 w-full object-cover" loading="lazy" />
+              <div className="p-7">
+                <h3 className="text-lg font-bold underline decoration-[#4c8dff] decoration-2 underline-offset-4">Graceful Floret ↗</h3>
+                <p className="mt-2 text-white/65">Houston bouquet business. Menu, bouquet builder, and order requests.</p>
+              </div>
+            </a>
+            <a href="#book" className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] hover:border-white/30">
+              <img src="/images/pitchtrace/cover.jpg" alt="PitchTrace preview" className="h-44 w-full object-cover" loading="lazy" />
+              <div className="p-7">
+                <h3 className="text-lg font-bold underline decoration-[#4c8dff] decoration-2 underline-offset-4">PitchTrace</h3>
+                <p className="mt-2 text-white/65">Our own product. Pitch tracking and analysis for pitchers.</p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+
+        <section className="mx-auto max-w-5xl px-5 pb-14">
+          <div className="rounded-3xl border border-[#4c8dff]/30 bg-[#1d6fff]/10 p-7 md:p-10">
+            <h2 className="text-4xl font-extrabold tracking-tight">WIN A FREE BOOKING SITE!</h2>
+            <p className="mt-3 max-w-2xl text-white/70">A few Houston businesses get picked every month. Winner gets a booking site built free, hosting only $20 a month after. Why free? Good work brings referrals, and growing businesses hire us for bigger builds.</p>
+            <FreeSiteApply />
+            <p className="mt-4 text-xs text-white/45">Template booking site. Hosting and small changes only $20 a month, cancel anytime and the site comes down. Not picked? Template is only $99 setup.</p>
           </div>
         </section>
 
