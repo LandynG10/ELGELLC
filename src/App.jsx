@@ -439,7 +439,7 @@ export default function App() {
               <a href={selected.href || "#book"} className="mt-8 inline-block rounded-full bg-white px-7 py-3.5 text-sm font-bold text-black hover:bg-[#dbe7ff]">{selected.href ? "See booking pricing" : `Start with ${selected.name}`}</a>
             </article>
           </div>
-          <p className="mt-6 text-sm text-white/55">Optional care plan for any site: $79 a month for hosting, security updates, small edits each month, and a real person to text when something needs changing.</p>
+          <p className="mt-6 text-sm text-white/55">Optional care plan for any site: $79 a month for hosting, security updates, small edits each month, and a real person to text when something needs changing. Need to split a project into payments? A payment plan can be discussed on any quote — fixed total first, payments after.</p>
         </section>
 
         <section id="booking-pricing" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-16 md:pb-20">
@@ -475,7 +475,7 @@ export default function App() {
               <a href="#book" onClick={() => setPreset("Custom booking site")} className="mt-8 inline-block rounded-full bg-black px-7 py-3.5 text-sm font-bold text-white hover:bg-[#1d6fff]">Build custom</a>
             </article>
           </div>
-          <p className="mt-6 text-center text-sm text-white/60">One extra booking a month can cover the monthly cost.</p>
+          <p className="mt-6 text-center text-sm text-white/60">One extra booking a month can cover the monthly cost. Payment plans can be discussed too — break the setup into payments that work for you.</p>
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             <article className="rounded-3xl border border-white/10 p-7">
               <p className="text-xs font-extrabold tracking-[0.18em] text-white/55">ADD ON</p>
@@ -562,6 +562,7 @@ export default function App() {
               ["How fast can it be live?", "Your free preview is usually ready in 2 business days. Once you approve it, most sites go live within a week."],
               ["What does the AI receptionist actually do?", "It answers your business line when you cannot, in English or Spanish. It answers common questions, collects the caller details, books appointments, and sends you a summary. Every missed call also gets an instant text back."],
               ["Do I have to pay monthly?", "No. Custom builds are one time, and hosting with small changes is optional at only $30 a month. Template booking sites run only $20 a month with hosting included. The AI receptionist has a monthly fee because it runs on phone and AI services every month."],
+              ["Can I break the cost into payments?", "Yes — payment plans can be discussed on any project. We agree a fixed total first, never an hourly bill, then split it into payments that work for your business. Nothing starts until you approve the preview and the plan in writing."],
               ["I already have a website. Can you redo it?", "Yes. We can rebuild it, add online booking, or fix what is broken, and we will show you a preview before you commit."],
             ].map(([q, a]) => (
               <details key={q} className="group py-5">
