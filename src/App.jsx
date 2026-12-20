@@ -448,7 +448,6 @@ export default function App() {
           <h2 className="text-3xl font-extrabold tracking-tight">Let's plan it</h2>
           <p className="mt-2 text-white/65">Book a fifteen minute call, or have us reach out first. Straight price, no pressure.</p>
           <div className="mt-8"><BookingFlow /></div>
-          <div className="mt-12 border-t border-white/10 pt-10"><OffersSignup /></div>
         </section>
       </main>
 
