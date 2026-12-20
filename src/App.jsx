@@ -506,6 +506,7 @@ export default function App() {
                   <p className="text-xs font-extrabold tracking-[0.2em] text-[#9fc2ff]">BUILT BY ELGE</p>
                   <h3 className="mt-2 text-xl font-bold">PitchTrace</h3>
                   <p className="mt-2 text-sm leading-relaxed text-white/65">Our own product launch. Pitch tracking and analysis for pitchers who do not have pro hardware. Different lane, same point: we build real products, not just pages.</p>
+                  <a className="mt-4 inline-block rounded-full bg-white px-6 py-3 text-sm font-bold text-black hover:bg-[#dbe7ff]" href="https://pitchtrace.com" target="_blank" rel="noreferrer">See it live</a>
                 </div>
               </article>
               <article className="overflow-hidden rounded-3xl border border-white/10 bg-black/30">
