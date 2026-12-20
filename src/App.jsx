@@ -236,7 +236,7 @@ function BookingFlow({ presetNeed = "" }) {
         <div>
           <h3 className="mb-5 text-2xl font-bold">What do you need?</h3>
           <ChoiceButtons
-            options={["Template booking site", "Custom booking site", "Launch Site", "Shopify Store Setup", "AI Receptionist", "Custom Software", "Order Site or Shop", "Not sure"]}
+            options={["Booking Site", "Website or Shop", "AI Receptionist", "Not sure"]}
             value={pick.need}
             onPick={(v) => choose("need", v, 1)}
           />
