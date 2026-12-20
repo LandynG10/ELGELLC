@@ -313,7 +313,7 @@ function OffersSignup() {
       await sendLead("business-offers-list", [
         ["Business", form.business],
         ["Email", form.email],
-        ["List", "Business offers and booking tips"],
+        ["List", "Free booking site giveaway and business offers"],
         ["_gotcha", form.gotcha],
       ], turnstileToken);
       setState("sent");
@@ -322,10 +322,12 @@ function OffersSignup() {
     }
   };
   if (state === "sent") {
-    return <p className="mt-7 text-lg font-semibold text-white">You are on the list. First offers go to business inboxes only.</p>;
+    return <p className="mt-7 text-lg font-semibold text-white">You are entered. Winner gets picked from business inboxes only.</p>;
   }
   return (
     <form onSubmit={submit} className="mx-auto mt-7 max-w-xl space-y-3">
+      <h3 className="text-2xl font-extrabold tracking-tight">Win a free booking site</h3>
+      <p className="text-white/65">One business wins a free booking site every month. Enter with your business email, plus get offers before they post.</p>
       <input type="text" name="company_website" tabIndex={-1} autoComplete="off" className="hidden" value={form.gotcha} onChange={(e) => setForm({ ...form, gotcha: e.target.value })} aria-hidden="true" />
       <div className="grid gap-3 sm:grid-cols-2">
         <input required aria-label="Business name" className={inputClass} placeholder="Business name" value={form.business} onChange={(e) => setForm({ ...form, business: e.target.value })} />
@@ -333,10 +335,10 @@ function OffersSignup() {
       </div>
       <TurnstileWidget onToken={setTurnstileToken} />
       <button type="submit" disabled={state === "sending"} className="w-full rounded-full bg-[#1d6fff] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#3a80ff] disabled:opacity-60">
-        {state === "sending" ? "Joining" : "Get business offers"}
+        {state === "sending" ? "Joining" : "Enter me to win"}
       </button>
       {state === "error" && <p className="text-sm text-red-300">Your email app should open with everything filled in. Tap send there and you are on the list.</p>}
-      <p className="text-xs text-white/45">For business owners only. Offers and booking tips, no spam, unsubscribe anytime.</p>
+      <p className="text-xs text-white/45">Business owners only. One winner a month, no spam, unsubscribe anytime.</p>
     </form>
   );
 }
