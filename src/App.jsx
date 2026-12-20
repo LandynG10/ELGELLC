@@ -430,28 +430,6 @@ export default function App() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-5 pb-14">
-          <h2 className="text-3xl font-extrabold tracking-tight">Recent work</h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
-            <article className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] hover:border-white/30">
-              <img src="/images/graceful-floret/cover.jpg" alt="Graceful Floret site preview" className="h-44 w-full object-cover" loading="lazy" />
-              <div className="p-6">
-                <p className="text-xs font-extrabold tracking-[0.2em] text-[#9fc2ff]">RECENT CLIENT LAUNCH</p>
-                <h3 className="mt-2 text-xl font-bold"><a className="hover:text-[#9fc2ff] hover:underline underline-offset-4" href="https://gracefulfloret.com" target="_blank" rel="noreferrer">Graceful Floret</a></h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/65">Houston bouquet and treats business with menu, bouquet builder, and order requests in one place.</p>
-              </div>
-            </article>
-            <article className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] hover:border-white/30">
-              <img src="/images/pitchtrace/cover.jpg" alt="PitchTrace preview" className="h-44 w-full object-cover" loading="lazy" />
-              <div className="p-6">
-                <p className="text-xs font-extrabold tracking-[0.2em] text-[#9fc2ff]">BUILT BY ELGE</p>
-                <h3 className="mt-2 text-xl font-bold"><a className="hover:text-[#9fc2ff] hover:underline underline-offset-4" href="https://pitchtrace.com" target="_blank" rel="noreferrer">PitchTrace</a></h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/65">Our own product launch. Pitch tracking and analysis for pitchers who do not have pro hardware. Different lane, same point: we build real products, not just pages.</p>
-              </div>
-            </article>
-          </div>
-        </section>
-
         <section id="book" className="mx-auto max-w-3xl scroll-mt-10 px-5 pb-16">
           <h2 className="text-3xl font-extrabold tracking-tight">Let's plan it</h2>
           <p className="mt-2 text-white/65">Book a fifteen minute call, or have us reach out first. Straight price, no pressure.</p>
