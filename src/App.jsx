@@ -300,7 +300,7 @@ function GiveawayPopup() {
     setState("sending");
     try {
       await sendLead("business-offers-list", [
-        ["Business", form.business],
+        ["Business", ""],
         ["Email", form.email],
         ["List", "Free booking site giveaway popup"],
         ["_gotcha", form.gotcha],
@@ -324,16 +324,13 @@ function GiveawayPopup() {
             </div>
           ) : (
             <form onSubmit={submit} className="space-y-3">
-              <p className="text-xs font-extrabold tracking-[0.2em] text-[#9fc2ff]">MONTHLY GIVEAWAY</p>
-              <h3 className="text-3xl font-extrabold leading-tight tracking-tight">Win a free booking site</h3>
-              <p className="text-white/65">One business wins every month. Enter with your business email, plus get offers before they post.</p>
+              <h3 className="text-4xl font-extrabold leading-tight tracking-tight">WIN A FREE BOOKING SITE!</h3>
               <input type="text" name="company_website" tabIndex={-1} autoComplete="off" className="hidden" value={form.gotcha} onChange={(e) => setForm({ ...form, gotcha: e.target.value })} aria-hidden="true" />
-              <input required aria-label="Business name" className={inputClass} placeholder="Business name" value={form.business} onChange={(e) => setForm({ ...form, business: e.target.value })} />
-              <input required type="email" aria-label="Business email" className={inputClass} placeholder="Business email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+              <input required type="email" aria-label="Email" className={inputClass} placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
               <TurnstileWidget onToken={setTurnstileToken} />
               <button type="submit" disabled={state === "sending"} className="w-full rounded-full bg-[#1d6fff] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#4c8dff] disabled:opacity-60">{state === "sending" ? "Entering" : "Enter me to win"}</button>
               {state === "error" && <p className="text-sm text-red-300">That did not send. Try the form at the bottom of the page.</p>}
-              <p className="text-xs text-white/45">Business owners only. No spam, unsubscribe anytime.</p>
+              <p className="text-xs text-white/45">No spam. Unsubscribe anytime.</p>
             </form>
           )}
         </div>
