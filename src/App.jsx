@@ -433,14 +433,20 @@ export default function App() {
         <section className="mx-auto max-w-5xl px-5 pb-14">
           <h2 className="text-3xl font-extrabold tracking-tight">Recent work</h2>
           <div className="mt-6 grid gap-5 md:grid-cols-2">
-            <a href="https://gracefulfloret.com" target="_blank" rel="noreferrer" className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 hover:border-white/30">
-              <h3 className="text-lg font-bold">Graceful Floret</h3>
-              <p className="mt-2 text-white/65">Houston bouquet business. Menu, bouquet builder, and order requests.</p>
+            <a href="https://gracefulfloret.com" target="_blank" rel="noreferrer" className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] hover:border-white/30">
+              <img src="https://gracefulfloret.com/og-logo.jpg?v=1" alt="Graceful Floret site preview" className="h-44 w-full object-cover" loading="lazy" />
+              <div className="p-7">
+                <h3 className="text-lg font-bold underline decoration-[#4c8dff] decoration-2 underline-offset-4">Graceful Floret ↗</h3>
+                <p className="mt-2 text-white/65">Houston bouquet business. Menu, bouquet builder, and order requests.</p>
+              </div>
             </a>
-            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-7">
-              <h3 className="text-lg font-bold">PitchTrace</h3>
-              <p className="mt-2 text-white/65">Our own product. Pitch tracking and analysis for pitchers.</p>
-            </div>
+            <a href="#book" className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] hover:border-white/30">
+              <img src="/images/pitchtrace/cover.jpg" alt="PitchTrace preview" className="h-44 w-full object-cover" loading="lazy" />
+              <div className="p-7">
+                <h3 className="text-lg font-bold underline decoration-[#4c8dff] decoration-2 underline-offset-4">PitchTrace</h3>
+                <p className="mt-2 text-white/65">Our own product. Pitch tracking and analysis for pitchers.</p>
+              </div>
+            </a>
           </div>
         </section>
 
