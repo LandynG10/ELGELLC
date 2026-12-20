@@ -396,7 +396,7 @@ export default function App() {
           <div className="relative mx-auto max-w-5xl px-5 pb-20 pt-16 md:pb-28 md:pt-24">
             <h1 className="max-w-3xl text-5xl font-extrabold leading-[1.02] tracking-tight md:text-7xl">More clients. Less busywork.</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">Websites, booking, and AI for service businesses. Founder led in Houston.</p>
-            <a href="#book" className="mt-8 inline-block rounded-full bg-[#1d6fff] px-8 py-4 text-sm font-bold text-white hover:bg-[#4c8dff]">Plan my build</a>
+            <a href="#book" className="mt-8 inline-block rounded-full bg-[#1d6fff] px-8 py-4 text-sm font-bold text-white hover:bg-[#4c8dff]">Schedule a call</a>
           </div>
         </section>
 
