@@ -346,7 +346,7 @@ const SERVICES = [
     name: "Launch Site",
     price: "from $750",
     pitch: "A full site for your whole shop. Sell products online without being locked into Shopify, or get found on Google and turn searches into calls.",
-    includes: ["Up to 5 pages, written for you", "Product pages and online selling if you want it", "Click to call, map, hours and reviews", "Your domain, hosting and SSL set up", "Google Business Profile tune up"],
+    includes: ["Up to 5 pages, written for you", "Product pages and online selling if you want it", "Click to call, map, hours and reviews", "Your domain, hosting and SSL set up", "Google Business Profile tune up", "Or split it: $149 setup + $69 a month for 12 months, $977 total"],
   },
   {
     name: "Booking Site",
@@ -359,7 +359,7 @@ const SERVICES = [
     name: "Shopify Store Setup",
     price: "Quoted per project",
     pitch: "A product store with shipping, inventory and checkout, built inside Shopify so you can run it yourself after handoff.",
-    includes: ["Products, shipping and inventory configured", "Theme set up in your brand", "Checkout, taxes and payments connected", "You own the Shopify account"],
+    includes: ["Products, shipping and inventory configured", "Theme set up in your brand", "Checkout, taxes and payments connected", "You own the Shopify account", "Payment plan example: $149 setup + $69 a month for 12 months on a $750 quote — Shopify's own fees stay yours"],
   },
   {
     name: "AI Receptionist",
@@ -453,6 +453,7 @@ export default function App() {
               <p className="mt-1 text-white/85">setup, then only $20 a month</p>
               <p className="mt-5 text-lg font-bold">only $339 your first year</p>
               <p className="text-white/80">then only $240 a year</p>
+              <p className="mt-4 text-sm font-semibold text-white/85">No term — cancel anytime. The site goes offline if you leave.</p>
               <ul className="mt-6 space-y-2.5 text-sm leading-relaxed text-white/90">
                 <li>Same proven layout, your photos, prices and policy</li>
                 <li>Hosting and small changes included</li>
@@ -466,6 +467,7 @@ export default function App() {
               <p className="mt-1 text-black/75">one time, optional only $30 a month</p>
               <p className="mt-5 text-lg font-bold">only $860 your first year with hosting</p>
               <p className="text-black/70">then only $360 a year</p>
+              <p className="mt-4 rounded-2xl bg-black/10 px-4 py-3 text-sm font-bold">Or spread it: $99 setup + $49 a month for 12 months — $687 total. The site is yours after the term.</p>
               <ul className="mt-6 space-y-2.5 text-sm leading-relaxed text-black/85">
                 <li>Built for your business, dashboard included</li>
                 <li>Deposits and reminders included</li>
@@ -562,7 +564,7 @@ export default function App() {
               ["How fast can it be live?", "Your free preview is usually ready in 2 business days. Once you approve it, most sites go live within a week."],
               ["What does the AI receptionist actually do?", "It answers your business line when you cannot, in English or Spanish. It answers common questions, collects the caller details, books appointments, and sends you a summary. Every missed call also gets an instant text back."],
               ["Do I have to pay monthly?", "No. Custom builds are one time, and hosting with small changes is optional at only $30 a month. Template booking sites run only $20 a month with hosting included. The AI receptionist has a monthly fee because it runs on phone and AI services every month."],
-              ["Can I break the cost into payments?", "Yes — payment plans can be discussed on any project. We agree a fixed total first, never an hourly bill, then split it into payments that work for your business. Nothing starts until you approve the preview and the plan in writing."],
+              ["Can I break the cost into payments?", "Yes. Spreading payments costs a little more overall, and the numbers are fixed in writing before anything starts. A Custom booking site can run $99 setup + $49 a month for 12 months ($687 total) and a Launch Site $149 setup + $69 a month for 12 months ($977 total) — the site is yours after the term. Template booking stays $99 + $20 a month with no term; cancel anytime and the site goes offline."],
               ["I already have a website. Can you redo it?", "Yes. We can rebuild it, add online booking, or fix what is broken, and we will show you a preview before you commit."],
             ].map(([q, a]) => (
               <details key={q} className="group py-5">
