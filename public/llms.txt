@@ -1,0 +1,22 @@
+# Elge Studio
+
+> Elge Studio builds websites, booking sites, AI receptionists and custom software for service businesses. Based in Houston, Texas.
+
+## Services
+
+- Booking Site: Template Plan only $99 setup then only $20 a month. Custom Build only $500 one time with dashboard, deposits and reminders.
+- Launch Site: full shop site with online selling, five pages, from $750.
+- AI Receptionist: from $500 setup plus $149 a month.
+- Custom Software: quoted per project.
+
+## Proof
+
+- Graceful Floret: custom order site live at https://gracefulfloret.com
+- PitchTrace: built by Elge Studio
+
+## Links
+
+- Website: https://elgestudio.net/
+- Sitemap: https://elgestudio.net/sitemap.xml
+- Instagram: https://www.instagram.com/elgestudios
+- Email: landyngrant@elgestudio.net
