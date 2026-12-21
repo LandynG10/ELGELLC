@@ -172,14 +172,6 @@ h2{font-size:clamp(30px,6vw,44px);font-weight:800;letter-spacing:-.02em;line-hei
 .guarantees{display:grid;gap:14px;margin-top:14px}@media(min-width:900px){.guarantees{grid-template-columns:1fr 1fr}}
 .g-card{border:1px solid var(--line);border-radius:22px;padding:26px;background:var(--panel)}
 .g-card h3{font-size:19px;font-weight:800;margin-bottom:8px}.g-card p{color:var(--silver);font-size:15px}
-.proof-grid{display:grid;gap:14px}@media(min-width:900px){.proof-grid{grid-template-columns:1.2fr .8fr}}
-.proof-card{border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--panel)}
-.proof-card .name{font-size:26px;font-weight:800}.proof-card p{color:var(--silver);margin-top:10px;font-size:15.5px}
-.steps{border-top:1px solid var(--line)}
-.step{display:grid;gap:6px;padding:24px 0;border-bottom:1px solid var(--line)}
-@media(min-width:800px){.step{grid-template-columns:90px 1fr 1.4fr;gap:24px;align-items:baseline}}
-.step .num{font-family:"IBM Plex Mono",monospace;color:var(--blue2);font-size:14px}
-.step h3{font-size:20px;font-weight:800}.step p{color:var(--silver);font-size:15.5px}
 .offer-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .offer-row:first-of-type{border-top:1px solid var(--line)}
 .offer-row h3{font-size:19px;font-weight:800}.offer-row p{color:var(--muted);font-size:14.5px;max-width:34em}
@@ -252,7 +244,7 @@ body:not([data-view="home"]){padding-bottom:0}
 <body>
 <header class="topbar"><div class="wrap topbar-in">
 <a class="brand" href="#top">ELGE <span>STUDIO</span></a>
-<nav class="topnav"><a href="#fit">Fit check</a><a href="#preview">Live preview</a><a href="#pricing">Pricing</a><a href="#proof">Proof</a><a href="#more">More builds</a></nav>
+<nav class="topnav"><a href="#fit">Fit check</a><a href="#preview">Live preview</a><a href="#pricing">Pricing</a><a href="#more">More builds</a></nav>
 <span class="preview-tag">Preview for approval</span>
 </div></header>
 <main id="top">
@@ -268,7 +260,7 @@ body:not([data-view="home"]){padding-bottom:0}
 <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>No booking in 60 days?</b> Elge keeps working free until the first one lands.</span></li>
 <li><span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Live client work: <b>Graceful Floret</b>, built and running on Elge.</span></li>
 </ul>
-<nav class="home-links" aria-label="More pages"><a href="#pricing">Pricing</a><a href="#proof">Proof</a><a href="#more">More builds</a><a href="#start">Get my free preview</a></nav>
+<nav class="home-links" aria-label="More pages"><a href="#pricing">Pricing</a><a href="#more">More builds</a><a href="#start">Get my free preview</a></nav>
 </div>
 <div class="screen" aria-label="Owner dashboard preview">
 <div class="screen-head"><span class="who" data-biz>Your Business</span><span class="live"><i></i>Bookings open</span></div>
@@ -460,30 +452,6 @@ body:not([data-view="home"]){padding-bottom:0}
 </div>
 </div></section>
 
-<section id="proof" class="view" data-view-panel="proof" style="border-top:1px solid var(--line)"><div class="wrap"><button type="button" class="back-link" data-go="home">&larr; Back to home</button>
-<div class="sec-head reveal">
-<p class="eyebrow">Proof, not promises</p>
-<h2>Real business. Real site. Running today.</h2>
-</div>
-<div class="proof-grid">
-<article class="proof-card reveal">
-<div class="name">Graceful Floret</div>
-<p>A working shop site built by Elge, live and taking orders. Same standard your booking site gets: your work up front, prices plain, checkout and booking where clients expect them.</p>
-<p style="color:var(--muted);font-size:14px">Founder led from Houston. You talk to the person building it, not a ticket queue.</p>
-</article>
-<article class="proof-card reveal">
-<div class="name" style="font-size:21px">Send this to an owner still missing clients</div>
-<p>Know somebody losing jobs to slow replies? Send them this page. The fit check takes 30 seconds and the preview is free.</p>
-<button type="button" class="btn ghost small" id="copyShare" style="margin-top:16px">Copy a note to send them</button>
-<p id="copyShareDone" style="display:none;color:var(--good);font-size:14px;margin-top:10px">Copied. Paste it wherever you talk to them.</p>
-</article>
-</div>
-<div class="steps" style="margin-top:48px">
-<div class="step reveal"><span class="num">Step 01</span><h3>Fit check</h3><p>Six taps about how you book now. You see the recommended setup and the price before any contact form.</p></div>
-<div class="step reveal"><span class="num">Step 02</span><h3>Free preview</h3><p>Elge builds your site with your name, services, prices, and gallery photos. You click through the booking flow and dashboard yourself.</p></div>
-<div class="step reveal"><span class="num">Step 03</span><h3>Love it or owe nothing</h3><p>Approve it and clients start booking themselves. Do not love it and you pay nothing. Simple as that.</p></div>
-</div>
-</div></section>
 
 <section id="more" class="view" data-view-panel="more" style="border-top:1px solid var(--line)"><div class="wrap"><button type="button" class="back-link" data-go="home">&larr; Back to home</button>
 <div class="sec-head reveal">
@@ -866,7 +834,6 @@ function copyText(text,doneEl){
 }
 var shareNote="Still missing clients? Elge Studio builds booking sites with a dashboard, deposits, and reminders. Only $150 setup plus $20 a month, free preview first, owe nothing if you do not love it. Take the 30 second fit check: https://elgestudio.net";
 $("#copyNote").addEventListener("click",function(){copyText(shareNote,null);this.textContent="Copied. Send it to whoever decides."});
-$("#copyShare").addEventListener("click",function(){copyText(shareNote,$("#copyShareDone"))});
 
 /* ---------- pricing plan buttons ---------- */
 $$("[data-plan]").forEach(function(a){a.addEventListener("click",function(){chosenPlan=a.dataset.plan})});
@@ -1006,8 +973,8 @@ if("IntersectionObserver" in window){
 }else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
 
 /* ---------- direct views: buttons open screens, nothing is found by scrolling ---------- */
-var viewForHash={"#top":"home","#home":"home","#fit":"fit","#preview":"preview","#pricing":"pricing","#proof":"proof","#more":"more","#start":"start"};
-var hashForView={home:"#top",fit:"#fit",preview:"#preview",pricing:"#pricing",proof:"#proof",more:"#more",start:"#start"};
+var viewForHash={"#top":"home","#home":"home","#fit":"fit","#preview":"preview","#pricing":"pricing","#more":"more","#start":"start"};
+var hashForView={home:"#top",fit:"#fit",preview:"#preview",pricing:"#pricing",more:"#more",start:"#start"};
 function showView(name,push){
  if(!hashForView[name])name="home";
  $$("[data-view-panel]").forEach(function(el){el.classList.toggle("active",el.dataset.viewPanel===name)});
