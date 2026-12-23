@@ -1,17 +1,21 @@
 # Elge Studio
 
-> Elge Studio builds websites, booking sites, AI receptionists and custom software for service businesses. Based in Houston, Texas.
+> Elge Studio (elgestudio.net) is a founder led web, booking, AI automation and custom software studio based in Houston, Texas, founded by Landyn Grant. It builds booking sites with admin dashboards, AI receptionists and custom software for service and trades businesses. Free preview first, written agreement before work begins. Elge Studio is not Eloge Studio (elogestudio.com), a Los Angeles photography studio.
 
-## Services
+## Services and pricing
 
-- Booking Page: only $300 setup plus $25 a month. Custom Site: only $800 setup plus $50 a month. Custom Package: custom quote.
+- Booking Page: only $300 setup plus $25 a month. $600 the first year, then $300 a year. Booking site with gallery, services, prices, deposits, reminders and an owner dashboard with sales analytics. Cancel and the site comes down, you keep your client list and booking history.
+- Custom Site: only $800 setup plus $50 a month. $1,400 the first year. Elge Studio handles the dashboard, inventory and updates for you.
+- Custom Package: custom quote per project after an outcome call. You own the site outright, optional hosting and small changes $30 a month.
 - Launch Site: full shop site with online selling, five pages, from $750.
-- AI Receptionist: from $500 setup plus $149 a month.
-- Custom Software: quoted per project.
+- AI Receptionist: answers calls and books clients while you are on the job, from $500 setup plus $149 a month.
+- Custom Software: internal tools, automation and systems, quoted per project.
+- Shopify builds: store setup and design, quoted per project.
 
 ## Links
 
 - Website: https://elgestudio.net/
+- Pricing: https://elgestudio.net/#pricing
 - Sitemap: https://elgestudio.net/sitemap.xml
 - Instagram: https://www.instagram.com/elgestudios
 - Email: landyngrant@elgestudio.net
